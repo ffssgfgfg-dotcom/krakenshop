@@ -869,30 +869,19 @@
             const percent = document.getElementById('splash-percent');
             const status = document.getElementById('splash-status');
 
+            if (!splash || !app) return;
+
             splash.classList.remove('hidden', 'opacity-0');
             app.classList.add('opacity-0');
-            bar.style.width = '0%';
-            percent.textContent = '0%';
-
-            const steps = [
-                { p: 35, text: 'Замораживаем лучшие цены KG...' },
-                { p: 75, text: 'Загрузка витрины О!Деньги...' },
-                { p: 100, text: 'Добро пожаловать в Kraken Shop KG!' }
-            ];
-
-            steps.forEach((step, idx) => {
-                setTimeout(() => {
-                    bar.style.width = step.p + '%';
-                    percent.textContent = step.p + '%';
-                    status.textContent = step.text;
-                }, (idx + 1) * 300);
-            });
+            if (bar) bar.style.width = '100%';
+            if (percent) percent.textContent = '100%';
+            if (status) status.textContent = 'Добро пожаловать в Kraken Shop KG!';
 
             setTimeout(() => {
                 splash.classList.add('opacity-0');
                 app.classList.remove('opacity-0');
                 setTimeout(() => splash.classList.add('hidden'), 350);
-            }, 1100);
+            }, 800);
         }
 
         function openExternalTelegram(url) {
@@ -1468,7 +1457,6 @@
         function showToast(msg) {
             const box = document.getElementById('toast-box');
             document.getElementById('toast-text').textContent = msg;
-            box.classList.0 && box.classList.remove('opacity-0');
             box.classList.remove('opacity-0');
             clearTimeout(toastTimeout);
             toastTimeout = setTimeout(() => box.classList.add('opacity-0'), 2800);
