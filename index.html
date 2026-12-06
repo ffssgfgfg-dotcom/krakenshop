@@ -3,11 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <!-- Запрет кэширования страницы -->
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
     <title>Kraken Shop KG — Telegram Mini App</title>
+    <!-- Telegram WebApp SDK -->
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Google Fonts: Unbounded + Rubik -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800;900&display=swap" rel="stylesheet">
@@ -22,53 +29,233 @@
                         display: ['Unbounded', 'Rubik', 'sans-serif'],
                     },
                     colors: {
-                        abyss: '#060b19', ocean: '#0d172a', card: '#111e38',
-                        neonCyan: '#38bdf8', iceBlue: '#a5f3fc', neonPurple: '#8b5cf6', neonEmerald: '#10b981',
+                        abyss: '#060b19',
+                        ocean: '#0d172a',
+                        card: '#111e38',
+                        neonCyan: '#38bdf8',
+                        iceBlue: '#a5f3fc',
+                        neonPurple: '#8b5cf6',
+                        neonEmerald: '#10b981',
+                    },
+                    animation: {
+                        'float': 'float 4s ease-in-out infinite',
+                        'pulse-glow': 'pulseGlow 3s ease-in-out infinite',
+                        'shimmer': 'shimmer 3s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-7px)' },
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { opacity: '0.65', transform: 'scale(1)' },
+                            '50%': { opacity: '1', transform: 'scale(1.05)' },
+                        },
+                        shimmer: {
+                            '0%': { backgroundPosition: '-200% 0' },
+                            '100%': { backgroundPosition: '200% 0' },
+                        }
                     }
                 }
             }
         }
     </script>
+
     <style>
-        body { background-color: #060b19; background-image: radial-gradient(circle at 50% 0%, #102347 0%, #060b19 65%); color: #f8fafc; overflow-x: hidden; user-select: none; }
+        body {
+            background-color: #060b19;
+            background-image: radial-gradient(circle at 50% 0%, #102347 0%, #060b19 65%);
+            color: #f8fafc;
+            -webkit-tap-highlight-color: transparent;
+            overflow-x: hidden;
+            user-select: none;
+        }
+
         .no-scrollbar::-webkit-scrollbar { display: none; }
-        .glass-panel { background: rgba(17, 30, 56, 0.76); backdrop-filter: blur(16px); border: 1px solid rgba(165, 243, 252, 0.16); }
-        .glass-nav { background: rgba(8, 15, 32, 0.9); backdrop-filter: blur(20px); border-top: 1px solid rgba(56, 189, 248, 0.22); }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        .glass-panel {
+            background: rgba(17, 30, 56, 0.76);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(165, 243, 252, 0.16);
+            box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
+        }
+
+        .glass-nav {
+            background: rgba(8, 15, 32, 0.9);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(56, 189, 248, 0.22);
+        }
+
+        .kraken-glow {
+            filter: drop-shadow(0 0 18px rgba(56, 189, 248, 0.6)) drop-shadow(0 0 36px rgba(165, 243, 252, 0.35));
+        }
+
+        .showcase-card {
+            transform-style: preserve-3d;
+            will-change: transform, box-shadow;
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.4s ease;
+        }
+        .showcase-card:hover {
+            border-color: rgba(165, 243, 252, 0.72);
+            box-shadow: 0 22px 44px -12px rgba(6, 11, 25, 0.85), 0 0 28px rgba(56, 189, 248, 0.28);
+        }
+        .showcase-card .card-glare {
+            background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(224, 242, 254, 0.24), transparent 72%);
+            opacity: 0;
+            transition: opacity 0.35s ease;
+        }
+        .showcase-card:hover .card-glare { opacity: 1; }
+        .showcase-card .card-media {
+            transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
+        }
+        .showcase-card:hover .card-media {
+            transform: translateY(-4px) scale(1.09);
+            filter: drop-shadow(0 12px 18px rgba(56, 189, 248, 0.38));
+        }
+        .showcase-card .card-cta-plus {
+            transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease, color 0.3s ease;
+        }
+        .showcase-card:hover .card-cta-plus {
+            transform: scale(1.12) rotate(90deg);
+            background-color: #38bdf8;
+            color: #060b19;
+        }
+
+        .card-snow-drift {
+            position: absolute;
+            top: -4px; left: -2px; right: -2px; height: 15px;
+            pointer-events: none; z-index: 20;
+            transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.75s ease, filter 0.75s ease;
+            transform-origin: top center;
+        }
+        .card-snow-drift.snow-crumbled {
+            transform: translateY(7px) scaleY(0.22) scaleX(0.92);
+            opacity: 0.14; filter: blur(1.5px);
+        }
+
         .snow-cap-top { position: relative; }
-        .snow-cap-top::before { content: ''; position: absolute; top: -3px; left: -1px; right: -1px; height: 11px; background: linear-gradient(180deg, #ffffff 0%, #e0f2fe 65%, rgba(186, 230, 253, 0.15) 100%); border-radius: 16px; pointer-events: none; z-index: 15; }
-        .snow-pill { position: relative; }
-        .snow-pill::after { content: ''; position: absolute; top: -2px; left: 10%; right: 10%; height: 5px; background: linear-gradient(180deg, #ffffff, #bae6fd); border-radius: 999px; }
+        .snow-cap-top::before {
+            content: ''; position: absolute; top: -3px; left: -1px; right: -1px; height: 11px;
+            background: linear-gradient(180deg, #ffffff 0%, #e0f2fe 65%, rgba(186, 230, 253, 0.15) 100%);
+            border-radius: 16px 16px 50% 50% / 10px 10px 7px 7px;
+            box-shadow: 0 3px 10px rgba(186, 230, 253, 0.35);
+            pointer-events: none; z-index: 15;
+        }
+
+        .snow-pill { position: relative; overflow: visible; }
+        .snow-pill::after {
+            content: ''; position: absolute; top: -2px; left: 10%; right: 10%; height: 5px;
+            background: linear-gradient(180deg, #ffffff, #bae6fd);
+            border-radius: 999px; opacity: 0.9; pointer-events: none;
+        }
+
+        .nav-snow-cap {
+            position: relative;
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+        }
+        .nav-snow-cap::before {
+            content: ''; position: absolute; top: -5px; left: 14%; right: 14%; height: 7px;
+            background: linear-gradient(180deg, #ffffff 0%, #e0f2fe 65%, rgba(125, 211, 252, 0.2) 100%);
+            border-radius: 999px 999px 50% 50%;
+            box-shadow: 0 2px 8px rgba(186, 230, 253, 0.45);
+            pointer-events: none;
+        }
+        .nav-item.snow-shed .nav-snow-cap {
+            opacity: 0.18; transform: translateY(3px) scaleX(0.82);
+        }
+
+        @keyframes appleRingDraw {
+            0% { stroke-dashoffset: 188; transform: scale(0.82) rotate(-45deg); opacity: 0.3; }
+            60% { opacity: 1; transform: scale(1.04) rotate(0deg); }
+            100% { stroke-dashoffset: 0; transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+        @keyframes appleCheckDraw {
+            0% { stroke-dashoffset: 64; opacity: 0; }
+            45% { opacity: 1; }
+            100% { stroke-dashoffset: 0; opacity: 1; }
+        }
+        @keyframes appleRippleWave {
+            0% { transform: scale(0.75); opacity: 0.75; }
+            100% { transform: scale(1.75); opacity: 0; }
+        }
+        @keyframes receiptSlideUp {
+            0% { opacity: 0; transform: translateY(18px) scale(0.96); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .apple-ring-path { stroke-dasharray: 188; stroke-dashoffset: 188; transform-origin: center; }
+        .apple-check-path { stroke-dasharray: 64; stroke-dashoffset: 64; }
+        .apple-pay-confirmed .apple-ring-path { animation: appleRingDraw 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+        .apple-pay-confirmed .apple-check-path { animation: appleCheckDraw 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.32s forwards; }
+        .apple-ripple {
+            position: absolute; inset: -6px; border-radius: 9999px;
+            border: 2px solid rgba(52, 211, 153, 0.55); pointer-events: none; opacity: 0;
+        }
+        .apple-pay-confirmed .apple-ripple { animation: appleRippleWave 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.25s forwards; }
+        .apple-pay-confirmed .receipt-reveal { animation: receiptSlideUp 0.48s cubic-bezier(0.16, 1, 0.3, 1) 0.45s both; }
+
+        .bottom-sheet-backdrop { transition: opacity 0.3s ease; }
+        .bottom-sheet-panel { transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
     </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between bg-abyss text-slate-100 font-sans antialiased">
 
     <canvas id="snow-canvas" class="fixed inset-0 pointer-events-none z-40"></canvas>
 
+    <!-- 1. SPLASH SCREEN -->
     <div id="splash-screen" class="fixed inset-0 z-50 bg-abyss flex flex-col items-center justify-center p-6 transition-opacity duration-500">
         <div class="relative flex flex-col items-center text-center max-w-xs w-full space-y-5">
-            <div class="w-24 h-24 rounded-3xl bg-gradient-to-br from-sky-400/25 to-purple-500/20 border border-iceBlue/40 flex items-center justify-center animate-pulse">
+            <div class="w-24 h-24 rounded-3xl bg-gradient-to-br from-sky-400/25 to-purple-500/20 border border-iceBlue/40 flex items-center justify-center animate-float kraken-glow">
                 <i data-lucide="crown" class="w-12 h-12 text-iceBlue"></i>
             </div>
-            <h1 class="font-display text-2xl font-black text-white">KRAKEN <span class="text-neonCyan">SHOP</span></h1>
-            <p class="text-xs text-slate-400">Загрузка витрины KG...</p>
+            <div class="space-y-1">
+                <span class="text-[10px] font-display font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-sky-400/20 text-iceBlue border border-sky-300/30">
+                    Winter Edition · KG
+                </span>
+                <h1 class="font-display text-2xl font-black tracking-tight text-white pt-1">
+                    KRAKEN <span class="text-neonCyan">SHOP</span>
+                </h1>
+                <p id="splash-status" class="text-xs text-slate-400">Инициализация витрины...</p>
+            </div>
+            <div class="w-full space-y-1.5">
+                <div class="w-full h-2 rounded-full bg-card overflow-hidden border border-sky-300/20">
+                    <div id="splash-progress" class="h-full w-0 bg-gradient-to-r from-sky-300 via-neonCyan to-purple-400 transition-all duration-300 rounded-full"></div>
+                </div>
+                <p id="splash-percent" class="text-[11px] font-mono text-iceBlue text-right">0%</p>
+            </div>
         </div>
     </div>
 
+    <!-- 2. MAIN APPLICATION CONTAINER -->
     <div id="app-content" class="max-w-md w-full mx-auto px-4 pt-3 pb-28 space-y-4 opacity-0 transition-opacity duration-500">
         
+        <!-- Top Header -->
         <header class="glass-panel rounded-2xl px-3.5 py-2.5 flex items-center justify-between">
             <div class="flex items-center gap-2.5 min-w-0">
-                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-400 to-indigo-600 flex items-center justify-center shrink-0">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-400 to-indigo-600 flex items-center justify-center shrink-0 shadow-md">
                     <i data-lucide="sparkles" class="w-5 h-5 text-white"></i>
                 </div>
                 <div class="min-w-0">
-                    <h1 class="font-display text-xs font-black text-white truncate">KRAKEN SHOP KG</h1>
+                    <div class="flex items-center gap-1.5">
+                        <h1 class="font-display text-xs font-black text-white tracking-wide truncate">KRAKEN SHOP KG</h1>
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
+                    </div>
                     <p id="tg-user-greeting" class="text-[11px] text-sky-200/80 truncate">Привет, Гость</p>
                 </div>
             </div>
-            <button id="admin-header-photo-btn" onclick="openPhotoManager()" class="hidden w-8 h-8 rounded-xl bg-amber-500/20 border border-amber-400/50 flex items-center justify-center text-amber-300">
-                <i data-lucide="image-plus" class="w-3.5 h-3.5"></i>
-            </button>
+
+            <div class="flex items-center gap-1.5 shrink-0">
+                <button id="snow-toggle-btn" onclick="toggleSnowMode()" title="Режим снегопада" class="w-8 h-8 rounded-xl bg-abyss/80 border border-sky-300/25 flex items-center justify-center hover:border-neonCyan transition">
+                    <i data-lucide="snowflake" class="w-3.5 h-3.5 text-iceBlue"></i>
+                </button>
+                <!-- Кнопка фото видна ТОЛЬКО АДМИНУ (изначально hidden) -->
+                <button id="admin-header-photo-btn" onclick="openPhotoManager()" title="Папка фото для витрины" class="hidden w-8 h-8 rounded-xl bg-amber-500/20 border border-amber-400/50 flex items-center justify-center hover:border-amber-300 transition">
+                    <i data-lucide="image-plus" class="w-3.5 h-3.5 text-amber-300"></i>
+                </button>
+            </div>
         </header>
 
         <!-- VIEW 1: SHOP -->
@@ -77,51 +264,57 @@
                 <div class="relative z-10 flex items-center justify-between gap-3">
                     <div class="space-y-1.5">
                         <span class="inline-flex items-center gap-1 text-[10px] font-display font-bold uppercase px-2.5 py-0.5 rounded-full bg-white/15 text-iceBlue">
-                            <i data-lucide="zap" class="w-3 h-3 text-amber-300"></i> Моментальная доставка 24/7
+                            <i data-lucide="zap" class="w-3 h-3 text-amber-300"></i>
+                            Моментальная доставка 24/7
                         </span>
-                        <h2 class="font-display text-base font-black text-white">Stars, Premium и NFT</h2>
-                        <p class="text-[11px] text-slate-300">Оплата через MBank, О!Деньги, Элсом и CryptoBot.</p>
+                        <h2 class="font-display text-base font-black text-white leading-snug">
+                            Stars, Premium и NFT по курсу КР
+                        </h2>
+                        <p class="text-[11px] text-slate-300">
+                            Оплата через MBank, О!Деньги, Элсом и CryptoBot без скрытых комиссий.
+                        </p>
                     </div>
-                    <div class="w-16 h-16 shrink-0 rounded-2xl bg-sky-400/20 border border-iceBlue/30 flex items-center justify-center">
+                    <div class="w-16 h-16 shrink-0 rounded-2xl bg-sky-400/20 border border-iceBlue/30 flex items-center justify-center animate-float">
                         <i data-lucide="star" class="w-9 h-9 text-amber-300 fill-amber-300/30"></i>
                     </div>
                 </div>
             </section>
 
-            <!-- ЛЕНТА ПОСЛЕДНИХ ПОКУПОК (КТО ЧТО КУПИЛ) -->
-            <section class="glass-panel rounded-2xl p-3 border border-sky-300/25 space-y-2">
-                <div class="flex items-center justify-between text-xs">
-                    <span class="font-display font-bold text-iceBlue flex items-center gap-1.5">
-                        <i data-lucide="activity" class="w-3.5 h-3.5 text-neonCyan animate-pulse"></i>
-                        Последние покупки в эфире:
-                    </span>
-                    <span class="text-[10px] text-emerald-400 font-semibold">● Live</span>
-                </div>
-                <div id="live-ticker-feed" class="space-y-1.5 text-xs">
-                    <div class="text-slate-400 text-[11px] italic">Загрузка последних заказов...</div>
-                </div>
-            </section>
-
             <section class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-1 pb-0.5">
-                <button onclick="setCategory('all')" data-cat="all" class="cat-btn active snow-pill shrink-0 px-3.5 py-2 rounded-full text-xs font-bold bg-gradient-to-r from-sky-300 to-neonCyan text-abyss shadow-md">Все товары</button>
-                <button onclick="setCategory('stars')" data-cat="stars" class="cat-btn shrink-0 px-3.5 py-2 rounded-full text-xs font-semibold bg-card text-slate-200 border border-sky-300/15">Stars</button>
-                <button onclick="setCategory('premium')" data-cat="premium" class="cat-btn shrink-0 px-3.5 py-2 rounded-full text-xs font-semibold bg-card text-slate-200 border border-sky-300/15">Premium</button>
-                <button onclick="setCategory('nft')" data-cat="nft" class="cat-btn shrink-0 px-3.5 py-2 rounded-full text-xs font-semibold bg-card text-slate-200 border border-sky-300/15">NFT</button>
+                <button onclick="setCategory('all')" data-cat="all" class="cat-btn active snow-pill shrink-0 px-3.5 py-2 rounded-full text-xs font-bold bg-gradient-to-r from-sky-300 to-neonCyan text-abyss shadow-md transition inline-flex items-center gap-1.5">
+                    <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
+                    <span>Все товары</span>
+                </button>
+                <button onclick="setCategory('stars')" data-cat="stars" class="cat-btn shrink-0 px-3.5 py-2 rounded-full text-xs font-semibold bg-card text-slate-200 border border-sky-300/15 hover:border-sky-300/40 transition inline-flex items-center gap-1.5">
+                    <i data-lucide="star" class="w-3.5 h-3.5 text-amber-300"></i>
+                    <span>Stars</span>
+                </button>
+                <button onclick="setCategory('premium')" data-cat="premium" class="cat-btn shrink-0 px-3.5 py-2 rounded-full text-xs font-semibold bg-card text-slate-200 border border-sky-300/15 hover:border-sky-300/40 transition inline-flex items-center gap-1.5">
+                    <i data-lucide="gem" class="w-3.5 h-3.5 text-purple-400"></i>
+                    <span>Premium</span>
+                </button>
+                <button onclick="setCategory('nft')" data-cat="nft" class="cat-btn shrink-0 px-3.5 py-2 rounded-full text-xs font-semibold bg-card text-slate-200 border border-sky-300/15 hover:border-sky-300/40 transition inline-flex items-center gap-1.5">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5 text-emerald-400"></i>
+                    <span>NFT Подарки</span>
+                </button>
             </section>
 
             <section id="custom-stars-box" class="glass-panel rounded-2xl p-3.5 border border-sky-300/25 space-y-2.5">
                 <div class="flex items-center justify-between">
                     <span class="text-xs font-display font-bold text-white flex items-center gap-1.5">
-                        <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-neonCyan"></i> Своё количество Stars
+                        <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-neonCyan"></i>
+                        Своё количество Stars
                     </span>
                     <span class="text-[10px] font-semibold text-iceBlue">от 50 до 25 000 ⭐</span>
                 </div>
                 <div class="flex items-center gap-2">
                     <div class="relative flex-1">
-                        <input id="custom-stars-input" type="number" min="50" max="25000" value="250" oninput="updateCustomStarsPrice()" class="w-full bg-abyss border border-sky-300/25 rounded-xl px-3 py-2.5 text-sm font-bold text-white focus:outline-none focus:border-neonCyan">
+                        <input id="custom-stars-input" type="number" min="50" max="25000" value="250" oninput="updateCustomStarsPrice()" placeholder="Введите число..." class="w-full bg-abyss border border-sky-300/25 rounded-xl px-3 py-2.5 text-sm font-bold text-white focus:outline-none focus:border-neonCyan">
                         <span id="custom-stars-price-label" class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-display font-bold text-neonCyan">463 сом</span>
                     </div>
-                    <button onclick="buyCustomStars()" class="shrink-0 px-4 py-2.5 rounded-xl bg-gradient-to-r from-sky-300 to-neonCyan text-abyss font-display font-extrabold text-xs">Купить</button>
+                    <button onclick="buyCustomStars()" class="shrink-0 px-4 py-2.5 rounded-xl bg-gradient-to-r from-sky-300 to-neonCyan text-abyss font-display font-extrabold text-xs shadow-md active:scale-95 transition">
+                        Купить
+                    </button>
                 </div>
             </section>
 
@@ -132,7 +325,7 @@
         <section id="view-orders" class="hidden space-y-3">
             <div class="flex items-center justify-between">
                 <h2 class="font-display text-sm font-black text-white">История покупок</h2>
-                <span id="orders-count-badge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-sky-400/15 text-iceBlue">0 заказов</span>
+                <span id="orders-count-badge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-sky-400/15 text-iceBlue border border-sky-300/25">0 заказов</span>
             </div>
             <div id="orders-list" class="space-y-2.5"></div>
         </section>
@@ -146,6 +339,7 @@
                 <h2 id="profile-name" class="font-display text-base font-black text-white">Гость</h2>
                 <p id="profile-username" class="text-xs font-mono text-iceBlue">@kraken_buyer</p>
                 <p id="profile-tg-id" class="text-[11px] font-mono text-slate-400">ID: не определен</p>
+
                 <div class="pt-2 grid grid-cols-2 gap-2 text-left">
                     <div class="bg-abyss/80 rounded-2xl p-3 border border-white/10">
                         <p class="text-[10px] text-slate-400">Оформлено заказов</p>
@@ -159,52 +353,83 @@
             </div>
 
             <div class="glass-panel rounded-2xl p-3.5 space-y-2">
-                <button id="admin-profile-photo-btn" onclick="openPhotoManager()" class="hidden w-full py-2.5 px-3 rounded-xl bg-amber-500/15 border border-amber-400/40 flex items-center justify-between text-xs font-bold text-amber-300">
-                    <span class="flex items-center gap-2"><i data-lucide="shield" class="w-4 h-4 text-amber-400"></i> Админ: Управление фото витрины</span>
+                <!-- Кнопка в профиле видна ТОЛЬКО АДМИНУ (изначально hidden) -->
+                <button id="admin-profile-photo-btn" onclick="openPhotoManager()" class="hidden w-full py-2.5 px-3 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 flex items-center justify-between text-xs font-bold text-amber-300 transition">
+                    <span class="flex items-center gap-2">
+                        <i data-lucide="shield" class="w-4 h-4 text-amber-400"></i>
+                        Админ: Управление фото витрины
+                    </span>
                     <i data-lucide="chevron-right" class="w-4 h-4 text-amber-300"></i>
+                </button>
+                <button onclick="replaySplash()" class="w-full py-2.5 px-3 rounded-xl bg-abyss/80 hover:bg-abyss border border-sky-300/20 flex items-center justify-between text-xs font-semibold text-white transition">
+                    <span class="flex items-center gap-2">
+                        <i data-lucide="rotate-ccw" class="w-4 h-4 text-iceBlue"></i>
+                        Повторить экран загрузки
+                    </span>
+                    <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
                 </button>
             </div>
         </section>
     </div>
 
-    <!-- BOTTOM NAVIGATION -->
-    <nav class="fixed bottom-0 inset-x-0 z-30 glass-nav max-w-md mx-auto px-6 pt-2 pb-2.5 flex items-center justify-around">
-        <button id="nav-shop" onclick="switchTab('shop', this)" class="nav-item flex flex-col items-center gap-1 text-neonCyan">
+    <!-- 3. BOTTOM NAVIGATION BAR -->
+    <nav id="bottom-nav" class="fixed bottom-0 inset-x-0 z-30 glass-nav max-w-md mx-auto px-6 pt-2 pb-2.5 flex items-center justify-around overflow-visible">
+        <div class="pointer-events-none absolute -top-2.5 left-2 right-2 h-4 z-20">
+            <div class="w-full h-2.5 rounded-t-2xl rounded-b-md bg-gradient-to-b from-white via-sky-100 to-sky-300/40 shadow-[0_2px_10px_rgba(186,230,253,0.45)]"></div>
+            <svg class="w-full h-3.5 -mt-0.5 opacity-90" viewBox="0 0 360 14" preserveAspectRatio="none">
+                <path d="M0,0 L360,0 L360,2 Q342,11 334,2 Q305,13 296,2 Q262,9 252,2 Q215,14 205,2 Q165,10 155,2 Q118,13 108,2 Q70,9 60,2 Q28,12 18,2 Z" fill="url(#bottomNavIcicle)"/>
+                <defs>
+                    <linearGradient id="bottomNavIcicle" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+                        <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0.2"/>
+                    </linearGradient>
+                </defs>
+            </svg>
+        </div>
+
+        <button id="nav-shop" onclick="switchTab('shop', this)" onmouseenter="shedNavSnow(this)" class="nav-item flex flex-col items-center gap-1 text-neonCyan transition relative pt-1">
             <span class="nav-snow-cap"><i data-lucide="shopping-bag" class="w-5 h-5"></i></span>
             <span class="text-[11px] font-bold">Магазин</span>
         </button>
-        <button id="nav-orders" onclick="switchTab('orders', this)" class="nav-item flex flex-col items-center gap-1 text-slate-400">
+
+        <button id="nav-orders" onclick="switchTab('orders', this)" onmouseenter="shedNavSnow(this)" class="nav-item flex flex-col items-center gap-1 text-slate-400 hover:text-slate-200 transition relative pt-1">
             <span class="nav-snow-cap"><i data-lucide="receipt-text" class="w-5 h-5"></i></span>
             <span class="text-[11px] font-semibold">История</span>
         </button>
-        <button id="nav-profile" onclick="switchTab('profile', this)" class="nav-item flex flex-col items-center gap-1 text-slate-400">
+
+        <button id="nav-profile" onclick="switchTab('profile', this)" onmouseenter="shedNavSnow(this)" class="nav-item flex flex-col items-center gap-1 text-slate-400 hover:text-slate-200 transition relative pt-1">
             <span class="nav-snow-cap"><i data-lucide="user-round" class="w-5 h-5"></i></span>
             <span class="text-[11px] font-semibold">Профиль</span>
         </button>
     </nav>
 
-    <!-- CHECKOUT MODAL -->
+    <!-- 4. CHECKOUT & QR PAYMENT DRAWER -->
     <div id="checkout-modal" class="fixed inset-0 z-50 hidden">
-        <div id="checkout-backdrop" onclick="closeCheckout()" class="fixed inset-0 bg-black/75 opacity-0 transition-opacity"></div>
-        <div id="checkout-panel" class="fixed bottom-0 inset-x-0 max-w-md mx-auto bg-ocean border-t border-sky-300/40 rounded-t-3xl p-5 translate-y-full transition-transform max-h-[92vh] overflow-y-auto snow-cap-top">
+        <div id="checkout-backdrop" onclick="closeCheckout()" class="bottom-sheet-backdrop fixed inset-0 bg-black/75 opacity-0"></div>
+        
+        <div id="checkout-panel" class="bottom-sheet-panel fixed bottom-0 inset-x-0 max-w-md mx-auto bg-ocean border-t border-sky-300/40 rounded-t-3xl p-5 translate-y-full shadow-2xl max-h-[92vh] overflow-y-auto snow-cap-top">
             <div class="w-12 h-1.5 bg-slate-600 rounded-full mx-auto mb-4"></div>
-            
+
             <div id="checkout-form-view" class="space-y-4">
                 <div class="flex items-center justify-between border-b border-white/10 pb-3">
                     <div class="flex items-center gap-3">
-                        <div id="modal-item-icon" class="w-12 h-12 rounded-2xl bg-card border border-sky-300/20 flex items-center justify-center"></div>
+                        <div id="modal-item-icon" class="w-12 h-12 rounded-2xl bg-card border border-sky-300/20 flex items-center justify-center overflow-hidden"></div>
                         <div>
-                            <span id="modal-item-badge" class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-sky-400/20 text-iceBlue">Stars</span>
-                            <h3 id="modal-item-title" class="font-display text-sm font-extrabold text-white mt-0.5">Товар</h3>
+                            <span id="modal-item-badge" class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-sky-400/20 text-iceBlue">Telegram Stars</span>
+                            <h3 id="modal-item-title" class="font-display text-sm font-extrabold text-white mt-0.5">500 Telegram Stars</h3>
                         </div>
                     </div>
-                    <button onclick="closeCheckout()" class="p-2 rounded-xl bg-white/5 text-slate-400"><i data-lucide="x" class="w-4 h-4"></i></button>
+                    <button onclick="closeCheckout()" class="p-2 rounded-xl bg-white/5 text-slate-400 hover:text-white flex items-center justify-center">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
                 </div>
 
                 <div class="space-y-1.5">
                     <div class="flex items-center justify-between">
                         <label class="text-xs font-semibold text-slate-300">Кому отправить (Telegram @username)</label>
-                        <button onclick="fillMyUsername()" class="text-[11px] font-bold text-neonCyan">Купить себе</button>
+                        <button onclick="fillMyUsername()" class="text-[11px] font-bold text-neonCyan hover:underline">
+                            Купить себе
+                        </button>
                     </div>
                     <div class="relative">
                         <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 font-bold text-sm">@</span>
@@ -213,58 +438,173 @@
                 </div>
 
                 <div class="space-y-2">
-                    <label class="text-xs font-semibold text-slate-300">Способ оплаты</label>
+                    <label class="text-xs font-semibold text-slate-300">Способ оплаты (QR / Крипта)</label>
                     <div class="grid grid-cols-2 gap-2" id="payment-methods">
-                        <button type="button" onclick="selectPayment('MBank QR')" data-pay="MBank QR" class="pay-btn active p-3 rounded-xl bg-sky-400/20 border border-neonCyan text-left">MBank QR</button>
-                        <button type="button" onclick="selectPayment('О!Деньги QR')" data-pay="О!Деньги QR" class="pay-btn p-3 rounded-xl bg-abyss border border-white/10 text-left">О!Деньги QR</button>
-                        <button type="button" onclick="selectPayment('Элсом QR')" data-pay="Элсом QR" class="pay-btn p-3 rounded-xl bg-abyss border border-white/10 text-left">Элсом QR</button>
-                        <button type="button" onclick="selectPayment('CryptoBot')" data-pay="CryptoBot" class="pay-btn p-3 rounded-xl bg-abyss border border-white/10 text-left">CryptoBot</button>
+                        <button type="button" onclick="selectPayment('MBank QR')" data-pay="MBank QR" class="pay-btn active p-3 rounded-xl bg-sky-400/20 border border-neonCyan text-left transition">
+                            <p class="font-display text-xs font-extrabold text-white">MBank QR</p>
+                            <p class="text-[10px] text-iceBlue">Без комиссии · КР</p>
+                        </button>
+                        <button type="button" onclick="selectPayment('О!Деньги QR')" data-pay="О!Деньги QR" class="pay-btn p-3 rounded-xl bg-abyss border border-white/10 text-left transition">
+                            <p class="font-display text-xs font-extrabold text-white">О!Деньги QR</p>
+                            <p class="text-[10px] text-slate-400">Моментальный QR</p>
+                        </button>
+                        <button type="button" onclick="selectPayment('Элсом QR')" data-pay="Элсом QR" class="pay-btn p-3 rounded-xl bg-abyss border border-white/10 text-left transition">
+                            <p class="font-display text-xs font-extrabold text-white">Элсом QR</p>
+                            <p class="text-[10px] text-slate-400">Сканирование QR</p>
+                        </button>
+                        <button type="button" onclick="selectPayment('CryptoBot')" data-pay="CryptoBot" class="pay-btn p-3 rounded-xl bg-abyss border border-white/10 text-left transition">
+                            <p class="font-display text-xs font-extrabold text-white">CryptoBot</p>
+                            <p class="text-[10px] text-slate-400">USDT / TON</p>
+                        </button>
                     </div>
                 </div>
 
-                <div class="bg-abyss/95 rounded-2xl p-3.5 border border-sky-300/25 space-y-3 text-center">
-                    <p class="text-xs text-slate-400">Сумма к оплате: <b id="modal-price-kgs" class="text-white text-base">0 сом</b></p>
+                <div class="bg-abyss/95 rounded-2xl p-3.5 border border-sky-300/25 space-y-3">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-24 h-24 shrink-0 rounded-2xl bg-white p-2 shadow-inner border border-sky-200 flex items-center justify-center relative">
+                            <svg id="qr-matrix-svg" viewBox="0 0 21 21" class="w-full h-full shape-rendering-crispEdges"></svg>
+                            <span class="w-5 h-5 rounded-md bg-abyss text-iceBlue font-display text-[8px] font-black flex items-center justify-center absolute shadow">K</span>
+                        </div>
+
+                        <div class="min-w-0 flex-1 space-y-1.5">
+                            <div class="flex items-center justify-between gap-1">
+                                <span id="qr-method-label" class="text-[10px] font-display font-bold uppercase px-2 py-0.5 rounded bg-sky-400/20 text-iceBlue">MBank QR</span>
+                                <span class="text-[10px] text-emerald-400 font-semibold">Активен</span>
+                            </div>
+                            <p class="text-[11px] text-slate-400 leading-snug">
+                                Наведите камеру банка или скопируйте реквизиты для перевода:
+                            </p>
+                            <div class="flex items-center justify-between gap-2 bg-card/90 border border-white/10 rounded-xl px-2.5 py-1.5">
+                                <span id="qr-requisite-value" class="text-[11px] font-mono text-white truncate">+996 555 808 900</span>
+                                <button type="button" onclick="copyPaymentRequisite()" class="shrink-0 text-[10px] font-bold text-neonCyan hover:text-white inline-flex items-center gap-1 transition">
+                                    <i data-lucide="copy" class="w-3 h-3"></i>
+                                    <span id="copy-req-label">Копия</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-2.5 border-t border-white/10 flex items-center justify-between">
+                        <div>
+                            <p class="text-[11px] text-slate-400">К оплате</p>
+                            <p id="modal-price-kgs" class="font-display text-lg font-black text-white">925 сом</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-[11px] text-slate-400">Эквивалент</p>
+                            <p id="modal-price-ton" class="text-xs font-bold text-iceBlue">≈ 1.95 TON</p>
+                        </div>
+                    </div>
                 </div>
 
-                <button onclick="submitOrder()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-white via-sky-300 to-neonCyan text-abyss font-display font-black text-xs">
-                    Я оплатил · Подтвердить
+                <button onclick="submitOrder()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-white via-sky-300 to-neonCyan text-abyss font-display font-black text-xs shadow-[0_0_25px_rgba(56,189,248,0.4)] active:scale-98 transition inline-flex items-center justify-center gap-2">
+                    <i data-lucide="shield-check" class="w-4 h-4 stroke-[2.4]"></i>
+                    <span>Я оплатил · Подтвердить</span>
                 </button>
             </div>
 
-            <div id="checkout-success-view" class="hidden space-y-4 text-center py-4">
-                <div class="w-16 h-16 mx-auto rounded-full bg-emerald-500/20 border border-emerald-400 flex items-center justify-center text-emerald-300">
-                    <i data-lucide="check" class="w-8 h-8"></i>
+            <div id="checkout-success-view" class="hidden space-y-4 text-center py-2 relative overflow-hidden">
+                <canvas id="payment-burst-canvas" class="pointer-events-none absolute inset-x-0 top-0 w-full h-44 z-10"></canvas>
+
+                <div class="relative w-20 h-20 mx-auto flex items-center justify-center">
+                    <div class="apple-ripple"></div>
+                    <div class="w-20 h-20 rounded-full bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center shadow-[0_0_30px_rgba(16,185,129,0.35)]">
+                        <svg viewBox="0 0 68 68" class="w-16 h-16 overflow-visible">
+                            <circle class="apple-ring-path" cx="34" cy="34" r="29" fill="none" stroke="#34d399" stroke-width="4" stroke-linecap="round"/>
+                            <path class="apple-check-path" d="M21 35.5L29.5 44L47.5 25" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
                 </div>
-                <h3 class="font-display text-base font-black text-white">Заказ успешно оформлен!</h3>
-                <p class="text-xs text-slate-300">Данные отправлены администратору в бот.</p>
-                <button onclick="closeCheckout()" class="w-full py-3 rounded-xl bg-emerald-400 text-abyss font-bold text-xs">Отлично</button>
+
+                <div class="receipt-reveal space-y-1">
+                    <span class="inline-flex items-center gap-1 text-[10px] font-display font-bold uppercase px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+                        Оплата подтверждена
+                    </span>
+                    <h3 class="font-display text-base font-black text-white pt-1">Готово! Заказ оформлен</h3>
+                    <p id="success-subtitle" class="text-xs text-slate-300">Получатель: @username · MBank QR</p>
+                </div>
+
+                <div class="receipt-reveal text-left bg-abyss/95 rounded-2xl p-3.5 border border-emerald-400/25 space-y-2 text-xs">
+                    <div class="flex items-center justify-between text-[11px] text-slate-400">
+                        <span>Чек заказа</span>
+                        <span id="receipt-order-id" class="font-mono text-emerald-300 font-bold">KRK-000000</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-slate-400">Товар</span>
+                        <span id="receipt-item-title" class="font-display text-[11px] font-bold text-white text-right"></span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-slate-400">Сумма</span>
+                        <span id="receipt-amount-kgs" class="font-display text-xs font-black text-emerald-300"></span>
+                    </div>
+                    <div class="flex items-center justify-between text-[11px]">
+                        <span class="text-slate-400">Время</span>
+                        <span id="receipt-timestamp" class="font-mono text-slate-300"></span>
+                    </div>
+                </div>
+
+                <button onclick="closeCheckout()" class="receipt-reveal w-full py-3 rounded-xl bg-gradient-to-r from-emerald-400 to-teal-300 text-abyss font-display font-extrabold text-xs shadow-lg active:scale-98 transition">
+                    В магазин · Чек сохранён в истории
+                </button>
             </div>
         </div>
     </div>
 
-    <!-- PHOTO MANAGER MODAL (ADMIN) -->
-    <div id="photo-manager-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/80">
-        <div class="max-w-md w-full bg-ocean border border-amber-400/40 rounded-3xl p-5 space-y-4 shadow-2xl">
-            <h3 class="font-display text-sm font-black text-amber-300">Управление фото витрины</h3>
-            <div id="photo-slots-list" class="space-y-2.5 max-h-60 overflow-y-auto"></div>
-            <button onclick="closePhotoManager()" class="w-full py-3 rounded-xl bg-amber-400 text-abyss font-bold text-xs">Закрыть</button>
+    <!-- 5. ADMIN PHOTO MANAGER MODAL (ТОЛЬКО ДЛЯ АДМИНА) -->
+    <div id="photo-manager-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="max-w-md w-full bg-ocean border border-amber-400/40 rounded-3xl p-5 space-y-4 max-h-[85vh] overflow-y-auto shadow-2xl">
+            <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                <div>
+                    <h3 class="font-display text-sm font-black text-amber-300 flex items-center gap-2">
+                        <i data-lucide="shield" class="w-4 h-4 text-amber-400"></i>
+                        <span>Админ-панель: Фото витрины</span>
+                    </h3>
+                    <p class="text-[11px] text-slate-300 mt-1">
+                        Папка на сервере: <code class="px-1.5 py-0.5 bg-abyss rounded text-neonCyan font-mono">images/</code>
+                    </p>
+                </div>
+                <button onclick="closePhotoManager()" class="p-2 rounded-xl bg-white/5 text-slate-400 hover:text-white flex items-center justify-center">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <div id="photo-slots-list" class="space-y-2.5"></div>
+
+            <button onclick="closePhotoManager()" class="w-full py-3 rounded-xl bg-gradient-to-r from-amber-400 to-amber-300 text-abyss font-display font-extrabold text-xs shadow-lg">
+                Готово
+            </button>
         </div>
     </div>
 
+    <!-- Custom Toast Notification -->
     <div id="toast-box" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300">
-        <div id="toast-text" class="px-4 py-2.5 rounded-xl bg-slate-900/95 border border-sky-300/40 text-xs font-bold text-white">Уведомление</div>
+        <div id="toast-text" class="px-4 py-2.5 rounded-xl bg-slate-900/95 border border-sky-300/40 text-xs font-bold text-white shadow-2xl backdrop-blur-md">
+            Уведомление
+        </div>
     </div>
 
+    <!-- JAVASCRIPT APPLICATION LOGIC -->
     <script>
+        // Список ID администраторов (Ваш Telegram ID)
         const ADMIN_IDS = [7767734815];
-        function refreshIcons() { if (window.lucide) window.lucide.createIcons(); }
 
+        function refreshIcons() {
+            if (window.lucide) window.lucide.createIcons();
+        }
+
+        // --- Telegram WebApp & Проверка Админа ---
         const tg = window.Telegram ? window.Telegram.WebApp : null;
-        let currentUser = { id: null, username: 'kraken_buyer', first_name: 'Гость' };
+        let currentUser = {
+            id: null,
+            username: 'kraken_buyer',
+            first_name: 'Гость'
+        };
 
         if (tg) {
             tg.ready();
             tg.expand();
+            if (tg.setHeaderColor) tg.setHeaderColor('#060b19');
+            if (tg.setBackgroundColor) tg.setBackgroundColor('#060b19');
+
             if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
                 currentUser = {
                     id: tg.initDataUnsafe.user.id,
@@ -277,122 +617,511 @@
         const isAdmin = currentUser.id !== null && ADMIN_IDS.includes(Number(currentUser.id));
 
         function applyAdminPrivileges() {
-            document.getElementById('profile-tg-id').textContent = currentUser.id ? `Telegram ID: ${currentUser.id}` : `Вне Telegram`;
+            const idLabel = document.getElementById('profile-tg-id');
+            const statusBadge = document.getElementById('account-status-badge');
+            const statusBox = document.getElementById('status-card-box');
+            const avatarBox = document.getElementById('profile-avatar-box');
+
+            if (currentUser.id) {
+                idLabel.textContent = `Telegram ID: ${currentUser.id}`;
+            } else {
+                idLabel.textContent = `Открыто вне Telegram`;
+            }
+
             if (isAdmin) {
+                // Показываем кнопки фото ТОЛЬКО админу
                 document.getElementById('admin-header-photo-btn').classList.remove('hidden');
                 document.getElementById('admin-profile-photo-btn').classList.remove('hidden');
-                document.getElementById('account-status-badge').textContent = '👑 Администратор';
+
+                // Меняем статус в профиле на Администратор
+                statusBadge.textContent = '👑 Администратор';
+                statusBadge.className = 'font-display text-xs font-black text-amber-400 mt-1';
+                statusBox.className = 'bg-amber-500/10 rounded-2xl p-3 border border-amber-400/40';
+                avatarBox.className = 'w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-amber-400 to-orange-600 flex items-center justify-center shadow-lg';
             }
         }
 
-        // Симуляция и хранение ленты последних покупок
-        let recentPurchases = [
-            { name: '@alex_kg', item: '500 Telegram Stars', time: 'только что' },
-            { name: '@elena_bish', item: 'Telegram Premium 3 мес.', time: '2 мин назад' },
-            { name: '@ulan_91', item: '100 Telegram Stars', time: '5 мин назад' }
-        ];
+        let snowIntensity = 'normal';
+        const pointerPos = { x: -9999, y: -9999 };
+        const crumbleParticles = [];
 
-        function renderLiveTicker() {
-            const feed = document.getElementById('live-ticker-feed');
-            feed.innerHTML = recentPurchases.map(p => `
-                <div class="flex items-center justify-between bg-abyss/60 rounded-xl px-2.5 py-1.5 border border-white/5">
-                    <span class="text-white font-semibold truncate">👤 ${p.name} купил <span class="text-neonCyan">${p.item}</span></span>
-                    <span class="text-[10px] text-slate-400 shrink-0">${p.time}</span>
-                </div>
-            `).join('');
+        window.addEventListener('pointermove', (e) => {
+            pointerPos.x = e.clientX;
+            pointerPos.y = e.clientY;
+        }, { passive: true });
+
+        function spawnSnowCrumbleAt(x, y, count = 18) {
+            for (let i = 0; i < count; i++) {
+                const angle = (Math.random() - 0.5) * Math.PI * 1.15 + Math.PI * 0.5;
+                const speed = Math.random() * 2.2 + 0.7;
+                crumbleParticles.push({
+                    x: x + (Math.random() - 0.5) * 28, y: y + (Math.random() - 0.5) * 8,
+                    vx: Math.cos(angle) * speed * (Math.random() > 0.5 ? 1 : -1) * 0.65,
+                    vy: Math.sin(angle) * speed * 0.75 + 0.5,
+                    r: Math.random() * 2.6 + 1.1, alpha: 1, decay: Math.random() * 0.018 + 0.014, gravity: 0.065
+                });
+            }
         }
 
+        function shedNavSnow(btnEl) {
+            if (!btnEl) return;
+            const rect = btnEl.getBoundingClientRect();
+            btnEl.classList.add('snow-shed');
+            spawnSnowCrumbleAt(rect.left + rect.width / 2, rect.top + 3, 14);
+            clearTimeout(btnEl._snowTimer);
+            btnEl._snowTimer = setTimeout(() => btnEl.classList.remove('snow-shed'), 1900);
+        }
+
+        function initSnowfall() {
+            const canvas = document.getElementById('snow-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let width = canvas.width = window.innerWidth;
+            let height = canvas.height = window.innerHeight;
+
+            window.addEventListener('resize', () => {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            });
+
+            const flakes = Array.from({ length: 85 }, () => ({
+                x: Math.random() * width, y: Math.random() * height,
+                r: Math.random() * 3.2 + 1.1, speedY: Math.random() * 1.1 + 0.45,
+                speedX: Math.random() * 0.6 - 0.3, pushX: 0, pushY: 0,
+                opacity: Math.random() * 0.65 + 0.25, swing: Math.random() * Math.PI * 2
+            }));
+
+            function renderSnow() {
+                ctx.clearRect(0, 0, width, height);
+                if (snowIntensity !== 'off') {
+                    const mult = snowIntensity === 'blizzard' ? 2.4 : 1;
+                    const activeCount = snowIntensity === 'blizzard' ? flakes.length : 55;
+                    for (let i = 0; i < activeCount; i++) {
+                        const f = flakes[i];
+                        f.swing += 0.015;
+                        f.y += f.speedY * mult;
+                        f.x += (f.speedX + Math.sin(f.swing) * 0.35) * mult;
+                        if (f.y > height + 5) { f.y = -5; f.x = Math.random() * width; }
+                        if (f.x > width + 5) f.x = -5;
+                        if (f.x < -5) f.x = width + 5;
+                        ctx.beginPath();
+                        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                        ctx.fillStyle = `rgba(224, 242, 254, ${f.opacity})`;
+                        ctx.fill();
+                    }
+                }
+                for (let j = crumbleParticles.length - 1; j >= 0; j--) {
+                    const p = crumbleParticles[j];
+                    p.vy += p.gravity; p.x += p.vx; p.y += p.vy; p.alpha -= p.decay;
+                    if (p.alpha <= 0) { crumbleParticles.splice(j, 1); continue; }
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(240, 249, 255, ${p.alpha.toFixed(3)})`;
+                    ctx.fill();
+                }
+                requestAnimationFrame(renderSnow);
+            }
+            renderSnow();
+        }
+
+        function toggleSnowMode() {
+            triggerHaptic('light');
+            const btn = document.getElementById('snow-toggle-btn');
+            if (snowIntensity === 'normal') {
+                snowIntensity = 'blizzard';
+                btn.innerHTML = `<i data-lucide="cloud-snow" class="w-3.5 h-3.5 text-neonCyan"></i>`;
+                showToast('Включена зимняя метель');
+            } else if (snowIntensity === 'blizzard') {
+                snowIntensity = 'off';
+                btn.innerHTML = `<i data-lucide="sparkles" class="w-3.5 h-3.5 text-slate-400"></i>`;
+                showToast('Снегопад поставлен на паузу');
+            } else {
+                snowIntensity = 'normal';
+                btn.innerHTML = `<i data-lucide="snowflake" class="w-3.5 h-3.5 text-iceBlue"></i>`;
+                showToast('Мягкий снегопад включён');
+            }
+            refreshIcons();
+        }
+
+        function triggerHaptic(type = 'light') {
+            try {
+                if (tg && tg.HapticFeedback) {
+                    if (type === 'success') tg.HapticFeedback.notificationOccurred('success');
+                    else tg.HapticFeedback.impactOccurred(type);
+                }
+            } catch (e) {}
+        }
+
+        const STARS_RATE_KGS = 1.85;
+        const TON_RATE_KGS = 478;
+
         const catalogItems = [
-            { id: 'stars_100', category: 'stars', imagePath: 'images/stars_100.png', badge: 'Stars', title: '100 Telegram Stars', subtitle: 'Мгновенное пополнение', priceKgs: 185, priceTon: '0.39 TON' },
-            { id: 'stars_500', category: 'stars', imagePath: 'images/stars_500.png', badge: 'Stars', title: '500 Telegram Stars', subtitle: 'Для подарков', priceKgs: 910, priceTon: '1.90 TON' },
-            { id: 'prem_3m', category: 'premium', imagePath: 'images/premium_3m.png', badge: 'Premium', title: 'Telegram Premium 3 мес.', subtitle: 'Подарком по @username', priceKgs: 1150, priceTon: '2.40 TON' },
-            { id: 'nft_pepe', category: 'nft', imagePath: 'images/nft_pepe.png', badge: 'NFT', title: 'Plush Pepe (NFT)', subtitle: 'Коллекционный подарок', priceKgs: 14500, priceTon: '30.2 TON' }
+            { id: 'stars_100', category: 'stars', imagePath: 'images/stars_100.png', badge: 'Stars · Хит', title: '100 Telegram Stars', subtitle: 'Мгновенное пополнение', priceKgs: 185, priceTon: '0.39 TON', accent: 'from-sky-400/20 to-amber-500/10 border-sky-300/35', iconSvg: `<svg class="w-14 h-14" viewBox="0 0 64 64" fill="none"><path d="M32 6L39.8 21.8L57.2 24.3L44.6 36.6L47.6 54L32 45.8L16.4 54L19.4 36.6L6.8 24.3L24.2 21.8L32 6Z" fill="#FACC15" stroke="#FFFFFF" stroke-width="1.8"/></svg>` },
+            { id: 'stars_500', category: 'stars', imagePath: 'images/stars_500.png', badge: 'Stars · Выгодно', title: '500 Telegram Stars', subtitle: 'Для подарков и ботов', priceKgs: 910, priceTon: '1.90 TON', accent: 'from-sky-400/25 to-yellow-500/10 border-sky-300/40', iconSvg: `<svg class="w-14 h-14" viewBox="0 0 64 64" fill="none"><path d="M32 6L39.8 21.8L57.2 24.3L44.6 36.6L47.6 54L32 45.8L16.4 54L19.4 36.6L6.8 24.3L24.2 21.8L32 6Z" fill="#FDE047" stroke="#FFFFFF" stroke-width="2"/></svg>` },
+            { id: 'stars_1000', category: 'stars', imagePath: 'images/stars_1000.png', badge: 'Stars · Pro', title: '1 000 Telegram Stars', subtitle: 'Бонус +2% к скорости', priceKgs: 1790, priceTon: '3.75 TON', accent: 'from-cyan-400/25 to-amber-500/15 border-sky-300/40', iconSvg: `<svg class="w-14 h-14" viewBox="0 0 64 64" fill="none"><path d="M32 4L40.5 21L59 23.7L45.5 36.8L48.7 55.3L32 46.5L15.3 55.3L18.5 36.8L5 23.7L23.5 21L32 4Z" fill="#F59E0B" stroke="#E0F2FE" stroke-width="2"/></svg>` },
+            { id: 'stars_2500', category: 'stars', imagePath: 'images/stars_2500.png', badge: 'Stars · VIP', title: '2 500 Telegram Stars', subtitle: 'Максимальный пакет', priceKgs: 4400, priceTon: '9.20 TON', accent: 'from-sky-300/30 to-purple-500/15 border-iceBlue/50', iconSvg: `<svg class="w-14 h-14" viewBox="0 0 64 64" fill="none"><path d="M32 4L40.5 21L59 23.7L45.5 36.8L48.7 55.3L32 46.5L15.3 55.3L18.5 36.8L5 23.7L23.5 21L32 4Z" fill="#38BDF8" stroke="#FFFFFF" stroke-width="2.2"/></svg>` },
+            { id: 'prem_3m', category: 'premium', imagePath: 'images/premium_3m.png', badge: 'Premium · 3 мес.', title: 'Telegram Premium 3 мес.', subtitle: 'Подарком по @username', priceKgs: 1150, priceTon: '2.40 TON', accent: 'from-indigo-500/25 to-sky-400/15 border-sky-300/40', iconSvg: `<svg class="w-14 h-14" viewBox="0 0 64 64" fill="none"><polygon points="32,6 56,24 46,56 18,56 8,24" fill="#8B5CF6" stroke="#E0F2FE" stroke-width="2"/></svg>` },
+            { id: 'prem_6m', category: 'premium', imagePath: 'images/premium_6m.png', badge: 'Premium · 6 мес.', title: 'Telegram Premium 6 мес.', subtitle: 'Зимняя скидка 15%', priceKgs: 1650, priceTon: '3.45 TON', accent: 'from-fuchsia-500/25 to-sky-500/15 border-sky-300/40', iconSvg: `<svg class="w-14 h-14" viewBox="0 0 64 64" fill="none"><polygon points="32,6 56,24 46,56 18,56 8,24" fill="#D946EF" stroke="#FFFFFF" stroke-width="2"/></svg>` },
+            { id: 'prem_12m', category: 'premium', imagePath: 'images/premium_12m.png', badge: 'Premium · 1 год', title: 'Telegram Premium 12 мес.', subtitle: 'Лучшая цена в КР', priceKgs: 2890, priceTon: '6.05 TON', accent: 'from-sky-400/30 to-purple-600/20 border-iceBlue/50', iconSvg: `<svg class="w-14 h-14" viewBox="0 0 64 64" fill="none"><polygon points="32,4 58,24 48,58 16,58 6,24" fill="#A5F3FC" stroke="#FFFFFF" stroke-width="2"/></svg>` },
+            { id: 'nft_pepe', category: 'nft', imagePath: 'images/nft_pepe.png', badge: 'NFT · Legendary', title: 'Plush Pepe (NFT)', subtitle: 'Улучшенный подарок TON', priceKgs: 14500, priceTon: '30.2 TON', accent: 'from-emerald-500/25 to-sky-400/15 border-sky-300/40', iconSvg: `<svg class="w-14 h-14" viewBox="0 0 64 64" fill="none"><rect x="10" y="14" width="44" height="38" rx="14" fill="#10B981" stroke="#E0F2FE" stroke-width="2"/></svg>` },
+            { id: 'nft_cap', category: 'nft', imagePath: 'images/nft_cap.png', badge: 'NFT · Mythic', title: "Durov's Cap (NFT)", subtitle: 'Редкий коллекционный скин', priceKgs: 9800, priceTon: '20.4 TON', accent: 'from-sky-400/30 to-indigo-500/15 border-iceBlue/45', iconSvg: `<svg class="w-14 h-14" viewBox="0 0 64 64" fill="none"><path d="M14 36C14 23 22 16 32 16C42 16 50 23 50 36H14Z" fill="#0EA5E9" stroke="#FFFFFF" stroke-width="2"/></svg>` },
+            { id: 'nft_shard', category: 'nft', imagePath: 'images/nft_shard.png', badge: 'NFT · Epic', title: 'Astral Shard (NFT)', subtitle: 'Передача на кошелёк / TG', priceKgs: 4200, priceTon: '8.75 TON', accent: 'from-violet-500/25 to-sky-400/15 border-sky-300/40', iconSvg: `<svg class="w-14 h-14" viewBox="0 0 64 64" fill="none"><polygon points="32,6 48,30 32,58 16,30" fill="#A855F7" stroke="#FFFFFF" stroke-width="2"/></svg>` }
         ];
 
+        const customUploadedImages = {};
+
+        function runSplashScreen() {
+            const splash = document.getElementById('splash-screen');
+            const app = document.getElementById('app-content');
+            const bar = document.getElementById('splash-progress');
+            const percent = document.getElementById('splash-percent');
+            const status = document.getElementById('splash-status');
+
+            splash.classList.remove('hidden', 'opacity-0');
+            app.classList.add('opacity-0');
+            bar.style.width = '0%';
+            percent.textContent = '0%';
+
+            const steps = [
+                { p: 35, text: 'Замораживаем лучшие цены KG...' },
+                { p: 75, text: 'Загрузка витрины Stars и NFT...' },
+                { p: 100, text: 'Добро пожаловать в Kraken Shop KG!' }
+            ];
+
+            steps.forEach((step, idx) => {
+                setTimeout(() => {
+                    bar.style.width = step.p + '%';
+                    percent.textContent = step.p + '%';
+                    status.textContent = step.text;
+                }, (idx + 1) * 350);
+            });
+
+            setTimeout(() => {
+                splash.classList.add('opacity-0');
+                app.classList.remove('opacity-0');
+                setTimeout(() => splash.classList.add('hidden'), 400);
+            }, 1300);
+        }
+
+        function replaySplash() {
+            triggerHaptic('medium');
+            runSplashScreen();
+        }
+
         let activeCategory = 'all';
+
         function setCategory(cat) {
+            triggerHaptic('light');
             activeCategory = cat;
+
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                if (btn.dataset.cat === cat) {
+                    btn.className = 'cat-btn active snow-pill shrink-0 px-3.5 py-2 rounded-full text-xs font-bold bg-gradient-to-r from-sky-300 to-neonCyan text-abyss shadow-md transition inline-flex items-center gap-1.5';
+                } else {
+                    btn.className = 'cat-btn shrink-0 px-3.5 py-2 rounded-full text-xs font-semibold bg-card text-slate-200 border border-sky-300/15 hover:border-sky-300/40 transition inline-flex items-center gap-1.5';
+                }
+            });
+
+            const customBox = document.getElementById('custom-stars-box');
+            if (cat === 'all' || cat === 'stars') customBox.classList.remove('hidden');
+            else customBox.classList.add('hidden');
+
             renderProducts();
+            refreshIcons();
+        }
+
+        function handleCardTilt(e, card) {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            card.style.setProperty('--mx', `${x}px`);
+            card.style.setProperty('--my', `${y}px`);
+            const rotateX = ((y / rect.height) - 0.5) * -10;
+            const rotateY = ((x / rect.width) - 0.5) * 10;
+            card.style.transform = `perspective(700px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-2px)`;
+        }
+
+        function resetCardTilt(card) { card.style.transform = ''; }
+
+        function crumbleCardSnow(card) {
+            const drift = card.querySelector('.card-snow-drift');
+            if (!drift || drift.classList.contains('snow-crumbled')) return;
+            drift.classList.add('snow-crumbled');
+            const rect = card.getBoundingClientRect();
+            spawnSnowCrumbleAt(rect.left + rect.width / 2, rect.top + 4, 14);
+            setTimeout(() => drift.classList.remove('snow-crumbled'), 3500);
         }
 
         function renderProducts() {
             const grid = document.getElementById('products-grid');
-            const filtered = activeCategory === 'all' ? catalogItems : catalogItems.filter(i => i.category === activeCategory);
-            grid.innerHTML = filtered.map(item => `
-                <div onclick="openCheckout('${item.id}')" class="cursor-pointer rounded-2xl bg-card p-3.5 border border-sky-300/20 flex flex-col justify-between shadow-lg">
-                    <div>
-                        <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-sky-400/20 text-iceBlue">${item.badge}</span>
-                        <h3 class="font-display text-xs font-extrabold text-white mt-2">${item.title}</h3>
-                        <p class="text-[11px] text-slate-400 mt-0.5">${item.subtitle}</p>
+            const filtered = activeCategory === 'all' ? catalogItems : catalogItems.filter(item => item.category === activeCategory);
+
+            grid.innerHTML = filtered.map(item => {
+                const imgSrc = customUploadedImages[item.id] || item.imagePath;
+                return `
+                <div onclick="openCheckout('${item.id}')"
+                     onpointermove="handleCardTilt(event, this)"
+                     onpointerenter="crumbleCardSnow(this)"
+                     onpointerleave="resetCardTilt(this)"
+                     class="showcase-card cursor-pointer rounded-2xl bg-gradient-to-b ${item.accent} bg-card p-3.5 border flex flex-col justify-between relative overflow-visible shadow-xl">
+                    <div class="card-snow-drift">
+                        <div class="w-full h-2.5 rounded-t-2xl rounded-b-md bg-gradient-to-b from-white via-sky-100 to-sky-200/40"></div>
                     </div>
-                    <div class="pt-3 mt-3 border-t border-white/10 flex items-center justify-between">
-                        <p class="font-display text-sm font-black text-white">${item.priceKgs} сом</p>
-                        <span class="w-7 h-7 rounded-lg bg-sky-400/20 text-neonCyan flex items-center justify-center">+</span>
+                    <div class="card-glare absolute inset-0 rounded-2xl pointer-events-none"></div>
+                    <div class="space-y-2.5 relative z-10">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10px] font-display font-bold uppercase px-2 py-0.5 rounded-md bg-abyss/75 text-iceBlue border border-sky-300/20">
+                                ${item.badge}
+                            </span>
+                        </div>
+                        <div class="card-media h-20 rounded-xl bg-abyss/60 border border-white/5 flex items-center justify-center overflow-hidden p-2">
+                            <img src="${imgSrc}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-full h-full object-contain rounded-lg" alt="${item.title}">
+                            <div style="display:none;" class="w-full h-full items-center justify-center">${item.iconSvg}</div>
+                        </div>
+                        <div>
+                            <h3 class="font-display text-xs font-extrabold text-white leading-tight">${item.title}</h3>
+                            <p class="text-[11px] text-slate-400 mt-0.5 line-clamp-1">${item.subtitle}</p>
+                        </div>
+                    </div>
+                    <div class="pt-3 mt-3 border-t border-white/10 flex items-center justify-between relative z-10">
+                        <div>
+                            <p class="font-display text-sm font-black text-white">${item.priceKgs.toLocaleString('ru-RU')} сом</p>
+                            <p class="text-[10px] font-semibold text-iceBlue">${item.priceTon}</p>
+                        </div>
+                        <span class="card-cta-plus w-8 h-8 rounded-xl bg-sky-400/20 border border-sky-300/35 text-neonCyan flex items-center justify-center">
+                            <i data-lucide="plus" class="w-4 h-4"></i>
+                        </span>
                     </div>
                 </div>
-            `).join('');
+                `;
+            }).join('');
         }
+
+        function updateCustomStarsPrice() {
+            const input = document.getElementById('custom-stars-input');
+            const label = document.getElementById('custom-stars-price-label');
+            const count = Math.max(0, parseInt(input.value, 10) || 0);
+            const kgs = Math.ceil(count * STARS_RATE_KGS);
+            label.textContent = `${kgs.toLocaleString('ru-RU')} сом`;
+        }
+
+        function buyCustomStars() {
+            const input = document.getElementById('custom-stars-input');
+            const count = parseInt(input.value, 10);
+            if (!count || count < 50 || count > 25000) {
+                showToast('Введите от 50 до 25 000 Stars');
+                return;
+            }
+            const kgs = Math.ceil(count * STARS_RATE_KGS);
+            const ton = (kgs / TON_RATE_KGS).toFixed(2) + ' TON';
+
+            openCheckoutCustom({
+                id: 'stars_custom_' + count, category: 'stars', badge: 'Stars · Свой пакет',
+                title: `${count.toLocaleString('ru-RU')} Telegram Stars`, subtitle: 'Индивидуальное пополнение',
+                priceKgs: kgs, priceTon: ton, iconSvg: catalogItems[1].iconSvg
+            });
+        }
+
+        // --- Photo Folder Manager (ТОЛЬКО АДМИН) ---
+        function openPhotoManager() {
+            if (!isAdmin) return;
+            triggerHaptic('light');
+            renderPhotoSlots();
+            document.getElementById('photo-manager-modal').classList.remove('hidden');
+            refreshIcons();
+        }
+
+        function closePhotoManager() {
+            document.getElementById('photo-manager-modal').classList.add('hidden');
+        }
+
+        function renderPhotoSlots() {
+            const container = document.getElementById('photo-slots-list');
+            container.innerHTML = catalogItems.map(item => {
+                const hasCustom = Boolean(customUploadedImages[item.id]);
+                return `
+                <div class="bg-abyss/90 border border-sky-300/20 rounded-2xl p-3 flex items-center justify-between gap-2.5">
+                    <div class="min-w-0">
+                        <p class="font-display text-xs font-bold text-white truncate">${item.title}</p>
+                        <p class="text-[11px] font-mono text-neonCyan truncate">${item.imagePath}</p>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        ${hasCustom ? `<button onclick="resetCustomPhoto('${item.id}')" class="px-2.5 py-1.5 rounded-xl bg-rose-500/20 text-rose-300 text-[11px] font-bold">Сброс</button>` : ''}
+                        <label class="cursor-pointer px-3 py-1.5 rounded-xl bg-sky-400/20 border border-sky-300/35 text-iceBlue text-[11px] font-bold hover:bg-sky-400/30 transition">
+                            Выбрать
+                            <input type="file" accept="image/*" class="hidden" onchange="handleSlotFileUpload(event, '${item.id}')">
+                        </label>
+                    </div>
+                </div>
+                `;
+            }).join('');
+        }
+
+        function handleSlotFileUpload(event, itemId) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                customUploadedImages[itemId] = e.target.result;
+                renderProducts();
+                renderPhotoSlots();
+                refreshIcons();
+                showToast('Фото применено!');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function resetCustomPhoto(itemId) {
+            delete customUploadedImages[itemId];
+            renderProducts();
+            renderPhotoSlots();
+            refreshIcons();
+            showToast('Сброшено');
+        }
+
+        const PAYMENT_DETAILS_CONFIG = {
+            'MBank QR': { badge: 'MBank QR', requisite: '+996 555 808 900', seed: 17 },
+            'О!Деньги QR': { badge: 'О!Деньги QR', requisite: '+996 705 808 901', seed: 31 },
+            'Элсом QR': { badge: 'Элсом QR', requisite: '+996 999 808 902', seed: 47 },
+            'CryptoBot': { badge: 'CryptoBot · TON/USDT', requisite: '@KrakenShopKG_PayBot', seed: 73 }
+        };
 
         let selectedItem = null;
         let selectedPayment = 'MBank QR';
         let ordersHistory = [];
 
+        function renderQrMatrix(method, amountKgs) {
+            const svg = document.getElementById('qr-matrix-svg');
+            if (!svg) return;
+            const cfg = PAYMENT_DETAILS_CONFIG[method] || PAYMENT_DETAILS_CONFIG['MBank QR'];
+            const size = 21;
+            let hash = (cfg.seed * 131 + (amountKgs || 100) * 17) >>> 0;
+            const isFinder = (r, c) => (r < 7 && c < 7) || (r < 7 && c >= size - 7) || (r >= size - 7 && c < 7);
+            const drawFinder = (ox, oy) => `<rect x="${ox}" y="${oy}" width="7" height="7" fill="#060b19"/><rect x="${ox + 1}" y="${oy + 1}" width="5" height="5" fill="#ffffff"/><rect x="${ox + 2}" y="${oy + 2}" width="3" height="3" fill="#060b19"/>`;
+            let modules = drawFinder(0, 0) + drawFinder(size - 7, 0) + drawFinder(0, size - 7);
+            for (let r = 0; r < size; r++) {
+                for (let c = 0; c < size; c++) {
+                    if (isFinder(r, c) || (r >= 8 && r <= 12 && c >= 8 && c <= 12)) continue;
+                    hash = (Math.imul(hash, 1664525) + 1013904223) >>> 0;
+                    if ((hash >>> 29) % 2 === 0) modules += `<rect x="${c}" y="${r}" width="1" height="1" fill="#060b19"/>`;
+                }
+            }
+            svg.innerHTML = modules;
+            document.getElementById('qr-method-label').textContent = cfg.badge;
+            document.getElementById('qr-requisite-value').textContent = cfg.requisite;
+            document.getElementById('copy-req-label').textContent = 'Копия';
+        }
+
+        function copyPaymentRequisite() {
+            const val = document.getElementById('qr-requisite-value').textContent.trim();
+            if (!val) return;
+            triggerHaptic('light');
+            if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(val).catch(() => {});
+            document.getElementById('copy-req-label').textContent = 'Скопировано';
+            showToast(`Скопировано: ${val}`);
+        }
+
         function openCheckout(itemId) {
-            selectedItem = catalogItems.find(i => i.id === itemId);
-            if (!selectedItem) return;
-            document.getElementById('modal-item-title').textContent = selectedItem.title;
-            document.getElementById('modal-price-kgs').textContent = `${selectedItem.priceKgs} сом`;
-            
+            const item = catalogItems.find(i => i.id === itemId);
+            if (item) openCheckoutCustom(item);
+        }
+
+        function openCheckoutCustom(item) {
+            triggerHaptic('medium');
+            selectedItem = item;
+            const successView = document.getElementById('checkout-success-view');
+            successView.classList.remove('apple-pay-confirmed');
+            successView.classList.add('hidden');
             document.getElementById('checkout-form-view').classList.remove('hidden');
-            document.getElementById('checkout-success-view').classList.add('hidden');
-            
+
+            const modalIcon = document.getElementById('modal-item-icon');
+            const customImg = item.id ? (customUploadedImages[item.id] || item.imagePath) : null;
+            const fallbackSvg = item.iconSvg || catalogItems[0].iconSvg;
+            modalIcon.innerHTML = customImg 
+                ? `<img src="${customImg}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-full h-full object-cover"><div style="display:none;" class="w-full h-full items-center justify-center p-1.5">${fallbackSvg}</div>`
+                : `<div class="w-full h-full flex items-center justify-center p-1.5">${fallbackSvg}</div>`;
+
+            document.getElementById('modal-item-badge').textContent = item.badge;
+            document.getElementById('modal-item-title').textContent = item.title;
+            document.getElementById('modal-price-kgs').textContent = `${item.priceKgs.toLocaleString('ru-RU')} сом`;
+            document.getElementById('modal-price-ton').textContent = `≈ ${item.priceTon}`;
+            renderQrMatrix(selectedPayment, item.priceKgs);
+
             const modal = document.getElementById('checkout-modal');
+            const backdrop = document.getElementById('checkout-backdrop');
+            const panel = document.getElementById('checkout-panel');
             modal.classList.remove('hidden');
+            refreshIcons();
             requestAnimationFrame(() => {
-                document.getElementById('checkout-backdrop').classList.remove('opacity-0');
-                document.getElementById('checkout-panel').classList.remove('translate-y-full');
+                backdrop.classList.remove('opacity-0');
+                panel.classList.remove('translate-y-full');
             });
         }
 
         function closeCheckout() {
-            document.getElementById('checkout-backdrop').classList.add('opacity-0');
-            document.getElementById('checkout-panel').classList.add('translate-y-full');
-            setTimeout(() => document.getElementById('checkout-modal').classList.add('hidden'), 300);
+            const modal = document.getElementById('checkout-modal');
+            const backdrop = document.getElementById('checkout-backdrop');
+            const panel = document.getElementById('checkout-panel');
+            backdrop.classList.add('opacity-0');
+            panel.classList.add('translate-y-full');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                document.getElementById('checkout-success-view').classList.remove('apple-pay-confirmed');
+            }, 320);
         }
 
         function fillMyUsername() {
+            triggerHaptic('light');
             document.getElementById('recipient-input').value = currentUser.username;
         }
 
-        function selectPayment(m) {
-            selectedPayment = m;
-            document.querySelectorAll('.pay-btn').forEach(b => {
-                b.className = b.dataset.pay === m ? 'pay-btn active p-3 rounded-xl bg-sky-400/20 border border-neonCyan text-left' : 'pay-btn p-3 rounded-xl bg-abyss border border-white/10 text-left';
+        function selectPayment(method) {
+            triggerHaptic('light');
+            selectedPayment = method;
+            document.querySelectorAll('.pay-btn').forEach(btn => {
+                btn.className = btn.dataset.pay === method
+                    ? 'pay-btn active p-3 rounded-xl bg-sky-400/20 border border-neonCyan text-left transition'
+                    : 'pay-btn p-3 rounded-xl bg-abyss border border-white/10 text-left transition';
             });
+            renderQrMatrix(method, selectedItem ? selectedItem.priceKgs : 185);
+            refreshIcons();
         }
 
         function submitOrder() {
             const rawUser = document.getElementById('recipient-input').value.trim().replace(/^@/, '');
-            if (!rawUser) { showToast('Введите @username получателя!'); return; }
+            if (!rawUser) {
+                showToast('Введите @username получателя!');
+                return;
+            }
 
+            triggerHaptic('success');
+            const timestamp = new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
             const orderPayload = {
+                shop: 'Kraken Shop KG',
                 order_id: 'KRK-' + Math.floor(100000 + Math.random() * 900000),
+                item_id: selectedItem.id,
                 title: selectedItem.title,
                 recipient: '@' + rawUser,
                 payment_method: selectedPayment,
+                status: 'Оплачено',
                 amount_kgs: selectedItem.priceKgs,
-                timestamp: new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })
+                timestamp: timestamp
             };
 
             ordersHistory.unshift(orderPayload);
-            
-            // Добавляем в живую ленту на сайте
-            recentPurchases.unshift({ name: '@' + rawUser, item: selectedItem.title, time: 'только что' });
-            if (recentPurchases.length > 5) recentPurchases.pop();
-            renderLiveTicker();
+            updateOrdersUI();
 
             document.getElementById('checkout-form-view').classList.add('hidden');
-            document.getElementById('checkout-success-view').classList.remove('hidden');
+            const successView = document.getElementById('checkout-success-view');
+            successView.classList.remove('hidden');
+            successView.classList.add('apple-pay-confirmed');
+
+            document.getElementById('success-subtitle').textContent = `Получатель: @${rawUser} · ${selectedPayment}`;
+            document.getElementById('receipt-order-id').textContent = orderPayload.order_id;
+            document.getElementById('receipt-item-title').textContent = orderPayload.title;
+            document.getElementById('receipt-amount-kgs').textContent = `${orderPayload.amount_kgs.toLocaleString('ru-RU')} сом`;
+            document.getElementById('receipt-timestamp').textContent = timestamp;
+            refreshIcons();
 
             if (tg && tg.initData) {
                 try { tg.sendData(JSON.stringify(orderPayload)); } catch (e) {}
@@ -400,27 +1129,61 @@
         }
 
         function switchTab(tab, el) {
+            triggerHaptic('light');
+            if (el) shedNavSnow(el);
             ['shop', 'orders', 'profile'].forEach(t => {
-                document.getElementById('view-' + t).classList.toggle('hidden', t !== tab);
+                const viewEl = document.getElementById('view-' + t);
+                const navBtn = document.getElementById('nav-' + t);
+                if (viewEl) viewEl.classList.toggle('hidden', t !== tab);
+                if (navBtn) {
+                    navBtn.classList.toggle('text-neonCyan', t === tab);
+                    navBtn.classList.toggle('text-slate-400', t !== tab);
+                }
             });
         }
 
+        function updateOrdersUI() {
+            const list = document.getElementById('orders-list');
+            document.getElementById('orders-count-badge').textContent = `${ordersHistory.length} заказов`;
+            document.getElementById('stat-orders').textContent = ordersHistory.length;
+
+            if (ordersHistory.length === 0) {
+                list.innerHTML = `<div class="glass-panel snow-cap-top rounded-2xl p-8 text-center space-y-2.5"><p class="font-display text-xs font-bold text-white">Пока нет покупок</p></div>`;
+                return;
+            }
+
+            list.innerHTML = ordersHistory.map(o => `
+                <div class="glass-panel rounded-2xl p-3.5 flex items-center justify-between border border-sky-300/20">
+                    <div>
+                        <span class="text-[10px] font-mono text-iceBlue">${o.order_id}</span>
+                        <h4 class="font-display text-xs font-extrabold text-white mt-1">${o.title}</h4>
+                        <p class="text-[11px] text-slate-400 mt-0.5">Для ${o.recipient} · ${o.payment_method}</p>
+                    </div>
+                    <p class="font-display text-xs font-black text-white">${o.amount_kgs.toLocaleString('ru-RU')} сом</p>
+                </div>
+            `).join('');
+        }
+
+        let toastTimeout;
         function showToast(msg) {
             const box = document.getElementById('toast-box');
             document.getElementById('toast-text').textContent = msg;
             box.classList.remove('opacity-0');
-            setTimeout(() => box.classList.add('opacity-0'), 2500);
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => box.classList.add('opacity-0'), 2600);
         }
 
         window.onload = function () {
-            document.getElementById('tg-user-greeting').textContent = `Привет, ${currentUser.first_name}`;
+            document.getElementById('tg-user-greeting').textContent = `Привет, ${currentUser.first_name} (@${currentUser.username})`;
             document.getElementById('profile-name').textContent = currentUser.first_name;
             document.getElementById('profile-username').textContent = '@' + currentUser.username;
+
             applyAdminPrivileges();
-            renderProducts();
-            renderLiveTicker();
             refreshIcons();
-            setTimeout(() => document.getElementById('splash-screen').classList.add('hidden'), 500);
+            initSnowfall();
+            renderProducts();
+            updateOrdersUI();
+            runSplashScreen();
         };
     </script>
 </body>
