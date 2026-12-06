@@ -94,7 +94,6 @@
             filter: drop-shadow(0 0 18px rgba(56, 189, 248, 0.6)) drop-shadow(0 0 36px rgba(165, 243, 252, 0.35));
         }
 
-        /* 3D Showcase Card Hover & Spring Physics */
         .showcase-card {
             transform-style: preserve-3d;
             will-change: transform, box-shadow;
@@ -128,7 +127,6 @@
             color: #060b19;
         }
 
-        /* Interactive Crumbling Snow Cap on Showcase Cards */
         .card-snow-drift {
             position: absolute;
             top: -4px;
@@ -146,7 +144,6 @@
             filter: blur(1.5px);
         }
 
-        /* Realistic Snow Cap on Static Banners & Modals */
         .snow-cap-top {
             position: relative;
         }
@@ -202,7 +199,6 @@
             transform: translateY(3px) scaleX(0.82);
         }
 
-        /* iPhone / Apple Pay Style Checkmark & Payment Confirmation Animations */
         @keyframes appleRingDraw {
             0% {
                 stroke-dashoffset: 188;
@@ -299,9 +295,7 @@
     <!-- Winter Snowfall Canvas -->
     <canvas id="snow-canvas" class="fixed inset-0 pointer-events-none z-40"></canvas>
 
-    <!-- ===================================================================== -->
-    <!-- 1. SPLASH SCREEN                                                      -->
-    <!-- ===================================================================== -->
+    <!-- 1. SPLASH SCREEN -->
     <div id="splash-screen" class="fixed inset-0 z-50 bg-abyss flex flex-col items-center justify-center p-6 transition-opacity duration-500">
         <div class="relative flex flex-col items-center text-center max-w-xs w-full space-y-5">
             <div class="w-24 h-24 rounded-3xl bg-gradient-to-br from-sky-400/25 to-purple-500/20 border border-iceBlue/40 flex items-center justify-center animate-float kraken-glow">
@@ -325,9 +319,7 @@
         </div>
     </div>
 
-    <!-- ===================================================================== -->
-    <!-- 2. MAIN APPLICATION CONTAINER                                         -->
-    <!-- ===================================================================== -->
+    <!-- 2. MAIN APPLICATION CONTAINER -->
     <div id="app-content" class="max-w-md w-full mx-auto px-4 pt-3 pb-28 space-y-4 opacity-0 transition-opacity duration-500">
         
         <!-- Top Header -->
@@ -349,15 +341,11 @@
                 <button id="snow-toggle-btn" onclick="toggleSnowMode()" title="Режим снегопада" class="w-8 h-8 rounded-xl bg-abyss/80 border border-sky-300/25 flex items-center justify-center hover:border-neonCyan transition">
                     <i data-lucide="snowflake" class="w-3.5 h-3.5 text-iceBlue"></i>
                 </button>
-                <button onclick="openPhotoManager()" title="Папка фото для витрины" class="w-8 h-8 rounded-xl bg-abyss/80 border border-sky-300/25 flex items-center justify-center hover:border-neonCyan transition">
-                    <i data-lucide="image-plus" class="w-3.5 h-3.5 text-neonCyan"></i>
-                </button>
             </div>
         </header>
 
-        <!-- ==================== VIEW 1: SHOP ==================== -->
+        <!-- VIEW 1: SHOP -->
         <main id="view-shop" class="space-y-4">
-            <!-- Promo Banner -->
             <section class="glass-panel snow-cap-top rounded-3xl p-4 bg-gradient-to-br from-sky-500/20 via-card to-purple-600/20 border border-sky-300/35 relative overflow-hidden">
                 <div class="relative z-10 flex items-center justify-between gap-3">
                     <div class="space-y-1.5">
@@ -378,7 +366,6 @@
                 </div>
             </section>
 
-            <!-- Category Filter Pills -->
             <section class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-1 pb-0.5">
                 <button onclick="setCategory('all')" data-cat="all" class="cat-btn active snow-pill shrink-0 px-3.5 py-2 rounded-full text-xs font-bold bg-gradient-to-r from-sky-300 to-neonCyan text-abyss shadow-md transition inline-flex items-center gap-1.5">
                     <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
@@ -398,7 +385,6 @@
                 </button>
             </section>
 
-            <!-- Custom Stars Calculator Box -->
             <section id="custom-stars-box" class="glass-panel rounded-2xl p-3.5 border border-sky-300/25 space-y-2.5">
                 <div class="flex items-center justify-between">
                     <span class="text-xs font-display font-bold text-white flex items-center gap-1.5">
@@ -418,24 +404,19 @@
                 </div>
             </section>
 
-            <!-- Showcase Grid -->
-            <section id="products-grid" class="grid grid-cols-2 gap-3 pt-1">
-                <!-- Populated dynamically by renderProducts() -->
-            </section>
+            <section id="products-grid" class="grid grid-cols-2 gap-3 pt-1"></section>
         </main>
 
-        <!-- ==================== VIEW 2: ORDERS HISTORY ==================== -->
+        <!-- VIEW 2: ORDERS HISTORY -->
         <section id="view-orders" class="hidden space-y-3">
             <div class="flex items-center justify-between">
                 <h2 class="font-display text-sm font-black text-white">История покупок</h2>
                 <span id="orders-count-badge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-sky-400/15 text-iceBlue border border-sky-300/25">0 заказов</span>
             </div>
-            <div id="orders-list" class="space-y-2.5">
-                <!-- Populated dynamically -->
-            </div>
+            <div id="orders-list" class="space-y-2.5"></div>
         </section>
 
-        <!-- ==================== VIEW 3: PROFILE ==================== -->
+        <!-- VIEW 3: PROFILE -->
         <section id="view-profile" class="hidden space-y-3">
             <div class="glass-panel snow-cap-top rounded-3xl p-5 text-center space-y-2">
                 <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-sky-400 to-purple-600 flex items-center justify-center shadow-lg">
@@ -456,13 +437,6 @@
             </div>
 
             <div class="glass-panel rounded-2xl p-3.5 space-y-2">
-                <button onclick="openPhotoManager()" class="w-full py-2.5 px-3 rounded-xl bg-abyss/80 hover:bg-abyss border border-sky-300/20 flex items-center justify-between text-xs font-semibold text-white transition">
-                    <span class="flex items-center gap-2">
-                        <i data-lucide="folder-open" class="w-4 h-4 text-neonCyan"></i>
-                        Управление фото витрины
-                    </span>
-                    <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
-                </button>
                 <button onclick="replaySplash()" class="w-full py-2.5 px-3 rounded-xl bg-abyss/80 hover:bg-abyss border border-sky-300/20 flex items-center justify-between text-xs font-semibold text-white transition">
                     <span class="flex items-center gap-2">
                         <i data-lucide="rotate-ccw" class="w-4 h-4 text-iceBlue"></i>
@@ -474,9 +448,7 @@
         </section>
     </div>
 
-    <!-- ===================================================================== -->
-    <!-- 3. BOTTOM NAVIGATION BAR                                              -->
-    <!-- ===================================================================== -->
+    <!-- 3. BOTTOM NAVIGATION BAR -->
     <nav id="bottom-nav" class="fixed bottom-0 inset-x-0 z-30 glass-nav max-w-md mx-auto px-6 pt-2 pb-2.5 flex items-center justify-around overflow-visible">
         <div class="pointer-events-none absolute -top-2.5 left-2 right-2 h-4 z-20">
             <div class="w-full h-2.5 rounded-t-2xl rounded-b-md bg-gradient-to-b from-white via-sky-100 to-sky-300/40 shadow-[0_2px_10px_rgba(186,230,253,0.45)]"></div>
@@ -492,37 +464,28 @@
         </div>
 
         <button id="nav-shop" onclick="switchTab('shop', this)" onmouseenter="shedNavSnow(this)" class="nav-item flex flex-col items-center gap-1 text-neonCyan transition relative pt-1">
-            <span class="nav-snow-cap">
-                <i data-lucide="shopping-bag" class="w-5 h-5"></i>
-            </span>
+            <span class="nav-snow-cap"><i data-lucide="shopping-bag" class="w-5 h-5"></i></span>
             <span class="text-[11px] font-bold">Магазин</span>
         </button>
 
         <button id="nav-orders" onclick="switchTab('orders', this)" onmouseenter="shedNavSnow(this)" class="nav-item flex flex-col items-center gap-1 text-slate-400 hover:text-slate-200 transition relative pt-1">
-            <span class="nav-snow-cap">
-                <i data-lucide="receipt-text" class="w-5 h-5"></i>
-            </span>
+            <span class="nav-snow-cap"><i data-lucide="receipt-text" class="w-5 h-5"></i></span>
             <span class="text-[11px] font-semibold">История</span>
         </button>
 
         <button id="nav-profile" onclick="switchTab('profile', this)" onmouseenter="shedNavSnow(this)" class="nav-item flex flex-col items-center gap-1 text-slate-400 hover:text-slate-200 transition relative pt-1">
-            <span class="nav-snow-cap">
-                <i data-lucide="user-round" class="w-5 h-5"></i>
-            </span>
+            <span class="nav-snow-cap"><i data-lucide="user-round" class="w-5 h-5"></i></span>
             <span class="text-[11px] font-semibold">Профиль</span>
         </button>
     </nav>
 
-    <!-- ===================================================================== -->
-    <!-- 4. CHECKOUT & QR PAYMENT DRAWER (BOTTOM SHEET)                        -->
-    <!-- ===================================================================== -->
+    <!-- 4. CHECKOUT & QR PAYMENT DRAWER -->
     <div id="checkout-modal" class="fixed inset-0 z-50 hidden">
         <div id="checkout-backdrop" onclick="closeCheckout()" class="bottom-sheet-backdrop fixed inset-0 bg-black/75 opacity-0"></div>
         
         <div id="checkout-panel" class="bottom-sheet-panel fixed bottom-0 inset-x-0 max-w-md mx-auto bg-ocean border-t border-sky-300/40 rounded-t-3xl p-5 translate-y-full shadow-2xl max-h-[92vh] overflow-y-auto snow-cap-top">
             <div class="w-12 h-1.5 bg-slate-600 rounded-full mx-auto mb-4"></div>
 
-            <!-- Checkout Form & QR Payment View -->
             <div id="checkout-form-view" class="space-y-4">
                 <div class="flex items-center justify-between border-b border-white/10 pb-3">
                     <div class="flex items-center gap-3">
@@ -537,7 +500,6 @@
                     </button>
                 </div>
 
-                <!-- Recipient Username Input -->
                 <div class="space-y-1.5">
                     <div class="flex items-center justify-between">
                         <label class="text-xs font-semibold text-slate-300">Кому отправить (Telegram @username)</label>
@@ -551,7 +513,6 @@
                     </div>
                 </div>
 
-                <!-- Payment Method Selector -->
                 <div class="space-y-2">
                     <label class="text-xs font-semibold text-slate-300">Способ оплаты (QR / Крипта)</label>
                     <div class="grid grid-cols-2 gap-2" id="payment-methods">
@@ -574,7 +535,6 @@
                     </div>
                 </div>
 
-                <!-- QR Code & Copyable Payment Details Card -->
                 <div class="bg-abyss/95 rounded-2xl p-3.5 border border-sky-300/25 space-y-3">
                     <div class="flex items-center gap-3.5">
                         <div class="w-24 h-24 shrink-0 rounded-2xl bg-white p-2 shadow-inner border border-sky-200 flex items-center justify-center relative">
@@ -618,7 +578,6 @@
                 </button>
             </div>
 
-            <!-- Payment Confirmation & Receipt View -->
             <div id="checkout-success-view" class="hidden space-y-4 text-center py-2 relative overflow-hidden">
                 <canvas id="payment-burst-canvas" class="pointer-events-none absolute inset-x-0 top-0 w-full h-44 z-10"></canvas>
 
@@ -659,50 +618,10 @@
                     </div>
                 </div>
 
-                <div class="receipt-reveal text-left bg-abyss rounded-xl p-3 border border-sky-300/20">
-                    <p class="text-[10px] font-mono text-iceBlue mb-1">// Payload для Telegram.WebApp.sendData():</p>
-                    <pre id="bot-payload-json" class="text-[11px] font-mono text-slate-300 overflow-x-auto"></pre>
-                </div>
-
                 <button onclick="closeCheckout()" class="receipt-reveal w-full py-3 rounded-xl bg-gradient-to-r from-emerald-400 to-teal-300 text-abyss font-display font-extrabold text-xs shadow-lg active:scale-98 transition">
                     В магазин · Чек сохранён в истории
                 </button>
             </div>
-        </div>
-    </div>
-
-    <!-- ===================================================================== -->
-    <!-- 5. PHOTO FOLDER MANAGER MODAL                                         -->
-    <!-- ===================================================================== -->
-    <div id="photo-manager-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-        <div class="max-w-md w-full bg-ocean border border-sky-300/35 rounded-3xl p-5 space-y-4 max-h-[85vh] overflow-y-auto snow-cap-top shadow-2xl">
-            <div class="flex items-center justify-between border-b border-white/10 pb-3">
-                <div>
-                    <h3 class="font-display text-sm font-black text-white flex items-center gap-2">
-                        <i data-lucide="folder-open" class="w-4 h-4 text-neonCyan"></i>
-                        <span>Папка фото для витрины</span>
-                    </h3>
-                    <p class="text-[11px] text-sky-200/80 mt-1">
-                        Кладите картинки в папку <code class="px-1.5 py-0.5 bg-abyss rounded text-neonCyan font-mono">images/</code> рядом с <code class="text-slate-300">index.html</code>
-                    </p>
-                </div>
-                <button onclick="closePhotoManager()" class="p-2 rounded-xl bg-white/5 text-slate-400 hover:text-white flex items-center justify-center">
-                    <i data-lucide="x" class="w-4 h-4"></i>
-                </button>
-            </div>
-
-            <div class="bg-sky-400/10 border border-sky-300/25 rounded-2xl p-3 text-xs text-sky-100 space-y-1">
-                <p class="font-bold text-white">Как это работает на сервере / хостинге:</p>
-                <p class="text-[11px] text-slate-300 leading-relaxed">
-                    Создайте папку <span class="font-mono text-iceBlue font-bold">images/</span> и загрузите туда файлы с именами ниже (PNG, JPG или WebP). Пока файла нет в папке, сайт показывает 3D-иллюстрацию. Можно протестировать фото кнопкой <b>«Выбрать файл»</b>:
-                </p>
-            </div>
-
-            <div id="photo-slots-list" class="space-y-2.5"></div>
-
-            <button onclick="closePhotoManager()" class="w-full py-3 rounded-xl bg-gradient-to-r from-sky-400 to-neonCyan text-abyss font-display font-extrabold text-xs shadow-lg">
-                Готово
-            </button>
         </div>
     </div>
 
@@ -713,9 +632,6 @@
         </div>
     </div>
 
-    <!-- ===================================================================== -->
-    <!-- 6. JAVASCRIPT APPLICATION LOGIC                                       -->
-    <!-- ===================================================================== -->
     <script>
         function refreshIcons() {
             if (window.lucide) {
@@ -723,7 +639,6 @@
             }
         }
 
-        // --- 0. Winter Snowfall + Cursor Repulsion + Crumbling Snow Particles ---
         let snowIntensity = 'normal';
         const pointerPos = { x: -9999, y: -9999, vx: 0, vy: 0 };
         const crumbleParticles = [];
@@ -882,7 +797,6 @@
             refreshIcons();
         }
 
-        // --- 1. Telegram WebApp SDK Initialization ---
         const tg = window.Telegram ? window.Telegram.WebApp : null;
         let currentUser = {
             username: 'kraken_buyer',
@@ -912,9 +826,8 @@
             } catch (e) {}
         }
 
-        // --- 2. Catalog Data ---
-        const STARS_RATE_KGS = 1.85; // 1 Star = 1.85 KGS
-        const TON_RATE_KGS = 478;    // 1 TON ≈ 478 KGS
+        const STARS_RATE_KGS = 1.85;
+        const TON_RATE_KGS = 478;
 
         const catalogItems = [
             {
@@ -1041,7 +954,6 @@
 
         const customUploadedImages = {};
 
-        // --- 3. Splash Screen Controller ---
         function runSplashScreen() {
             const splash = document.getElementById('splash-screen');
             const app = document.getElementById('app-content');
@@ -1082,7 +994,6 @@
             runSplashScreen();
         }
 
-        // --- 4. Render Products, 3D Hover & Custom Stars ---
         let activeCategory = 'all';
 
         function setCategory(cat) {
@@ -1150,12 +1061,10 @@
                      onpointerleave="resetCardTilt(this)"
                      class="showcase-card cursor-pointer rounded-2xl bg-gradient-to-b ${item.accent} bg-card p-3.5 border flex flex-col justify-between relative overflow-visible shadow-xl">
                     
-                    <!-- Interactive Crumbling Snow Cap -->
                     <div class="card-snow-drift">
                         <div class="w-full h-2.5 rounded-t-2xl rounded-b-md bg-gradient-to-b from-white via-sky-100 to-sky-200/40 shadow-[0_2px_8px_rgba(186,230,253,0.45)]"></div>
                     </div>
 
-                    <!-- Dynamic Glare Layer -->
                     <div class="card-glare absolute inset-0 rounded-2xl pointer-events-none"></div>
 
                     <div class="space-y-2.5 relative z-10">
@@ -1225,88 +1134,11 @@
             });
         }
 
-        // --- 4.5 Photo Folder Manager Logic ---
-        function openPhotoManager() {
-            triggerHaptic('light');
-            renderPhotoSlots();
-            document.getElementById('photo-manager-modal').classList.remove('hidden');
-            refreshIcons();
-        }
-
-        function closePhotoManager() {
-            document.getElementById('photo-manager-modal').classList.add('hidden');
-        }
-
-        function renderPhotoSlots() {
-            const container = document.getElementById('photo-slots-list');
-            container.innerHTML = catalogItems.map(item => {
-                const hasCustom = Boolean(customUploadedImages[item.id]);
-                return `
-                <div class="bg-abyss/90 border border-sky-300/20 rounded-2xl p-3 flex items-center justify-between gap-2.5">
-                    <div class="min-w-0">
-                        <p class="font-display text-xs font-bold text-white truncate">${item.title}</p>
-                        <p class="text-[11px] font-mono text-neonCyan truncate">${item.imagePath}</p>
-                    </div>
-                    <div class="flex items-center gap-1.5 shrink-0">
-                        ${hasCustom ? `
-                            <button onclick="resetCustomPhoto('${item.id}')" class="px-2.5 py-1.5 rounded-xl bg-rose-500/20 text-rose-300 text-[11px] font-bold">
-                                Сброс
-                            </button>
-                        ` : ''}
-                        <label class="cursor-pointer px-3 py-1.5 rounded-xl bg-sky-400/20 border border-sky-300/35 text-iceBlue text-[11px] font-bold hover:bg-sky-400/30 transition">
-                            Выбрать файл
-                            <input type="file" accept="image/*" class="hidden" onchange="handleSlotFileUpload(event, '${item.id}')">
-                        </label>
-                    </div>
-                </div>
-                `;
-            }).join('');
-        }
-
-        function handleSlotFileUpload(event, itemId) {
-            const file = event.target.files && event.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = (e) => {
-                customUploadedImages[itemId] = e.target.result;
-                renderProducts();
-                renderPhotoSlots();
-                refreshIcons();
-                showToast('Фото применено для предпросмотра!');
-            };
-            reader.readAsDataURL(file);
-        }
-
-        function resetCustomPhoto(itemId) {
-            delete customUploadedImages[itemId];
-            renderProducts();
-            renderPhotoSlots();
-            refreshIcons();
-            showToast('Возвращена стандартная иконка');
-        }
-
-        // --- 5. Checkout & QR Payment Logic ---
         const PAYMENT_DETAILS_CONFIG = {
-            'MBank QR': {
-                badge: 'MBank QR',
-                requisite: '+996 555 808 900',
-                seed: 17
-            },
-            'О!Деньги QR': {
-                badge: 'О!Деньги QR',
-                requisite: '+996 705 808 901',
-                seed: 31
-            },
-            'Элсом QR': {
-                badge: 'Элсом QR',
-                requisite: '+996 999 808 902',
-                seed: 47
-            },
-            'CryptoBot': {
-                badge: 'CryptoBot · TON/USDT',
-                requisite: '@KrakenShopKG_PayBot',
-                seed: 73
-            }
+            'MBank QR': { badge: 'MBank QR', requisite: '+996 555 808 900', seed: 17 },
+            'О!Деньги QR': { badge: 'О!Деньги QR', requisite: '+996 705 808 901', seed: 31 },
+            'Элсом QR': { badge: 'Элсом QR', requisite: '+996 999 808 902', seed: 47 },
+            'CryptoBot': { badge: 'CryptoBot · TON/USDT', requisite: '@KrakenShopKG_PayBot', seed: 73 }
         };
 
         let selectedItem = null;
@@ -1327,13 +1159,11 @@
                 return topLeft || topRight || bottomLeft;
             };
 
-            const drawFinder = (ox, oy) => {
-                return `
-                    <rect x="${ox}" y="${oy}" width="7" height="7" fill="#060b19"/>
-                    <rect x="${ox + 1}" y="${oy + 1}" width="5" height="5" fill="#ffffff"/>
-                    <rect x="${ox + 2}" y="${oy + 2}" width="3" height="3" fill="#060b19"/>
-                `;
-            };
+            const drawFinder = (ox, oy) => `
+                <rect x="${ox}" y="${oy}" width="7" height="7" fill="#060b19"/>
+                <rect x="${ox + 1}" y="${oy + 1}" width="5" height="5" fill="#ffffff"/>
+                <rect x="${ox + 2}" y="${oy + 2}" width="3" height="3" fill="#060b19"/>
+            `;
 
             let modules = drawFinder(0, 0) + drawFinder(size - 7, 0) + drawFinder(0, size - 7);
 
@@ -1542,11 +1372,9 @@
             document.getElementById('receipt-item-title').textContent = orderPayload.title;
             document.getElementById('receipt-amount-kgs').textContent = `${orderPayload.amount_kgs.toLocaleString('ru-RU')} сом`;
             document.getElementById('receipt-timestamp').textContent = timestamp;
-            document.getElementById('bot-payload-json').textContent = JSON.stringify(orderPayload, null, 2);
             refreshIcons();
             setTimeout(playPaymentBurstAnimation, 160);
 
-            // Отправка данных обратно в Telegram-бота (aiogram web_app_data)
             if (tg && tg.initData) {
                 try {
                     tg.sendData(JSON.stringify(orderPayload));
@@ -1554,12 +1382,9 @@
             }
         }
 
-        // --- 6. Navigation & Orders History UI ---
         function switchTab(tab, el) {
             triggerHaptic('light');
-            if (el) {
-                shedNavSnow(el);
-            }
+            if (el) shedNavSnow(el);
             ['shop', 'orders', 'profile'].forEach(t => {
                 const viewEl = document.getElementById('view-' + t);
                 const navBtn = document.getElementById('nav-' + t);
@@ -1624,7 +1449,6 @@
             }, 2600);
         }
 
-        // --- 7. Boot Application ---
         window.onload = function () {
             document.getElementById('tg-user-greeting').textContent = `Привет, ${currentUser.first_name} (@${currentUser.username})`;
             document.getElementById('profile-name').textContent = currentUser.first_name;
@@ -1638,4 +1462,4 @@
         };
     </script>
 </body>
-</html>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                
+</html>
