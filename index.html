@@ -6,7 +6,7 @@
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
-    <title>Kraken Shop KG — Telegram Mini App</title>
+    <title>Kraken Shop KG </title>
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@0.469.0"></script>
@@ -34,11 +34,16 @@
                     },
                     animation: {
                         'float': 'float 4s ease-in-out infinite',
+                        'ticker': 'tickerScroll 26s linear infinite',
                     },
                     keyframes: {
                         float: {
                             '0%, 100%': { transform: 'translateY(0px)' },
                             '50%': { transform: 'translateY(-7px)' },
+                        },
+                        tickerScroll: {
+                            '0%': { transform: 'translateX(0)' },
+                            '100%': { transform: 'translateX(-50%)' },
                         }
                     }
                 }
@@ -78,6 +83,10 @@
 
         .kraken-glow {
             filter: drop-shadow(0 0 18px rgba(56, 189, 248, 0.6)) drop-shadow(0 0 36px rgba(165, 243, 252, 0.35));
+        }
+
+        .ticker-wrap:hover .ticker-track {
+            animation-play-state: paused;
         }
 
         .showcase-card {
@@ -251,7 +260,7 @@
                     <div class="space-y-1.5">
                         <span class="inline-flex items-center gap-1 text-[10px] font-display font-bold uppercase px-2.5 py-0.5 rounded-full bg-white/15 text-iceBlue">
                             <i data-lucide="zap" class="w-3 h-3 text-amber-300"></i>
-                            Моментальная доставка 24/7
+                            Промокод ZIMAKRAK · -20% от 1000 сом
                         </span>
                         <h2 class="font-display text-base font-black text-white leading-snug">
                             Stars, Premium и NFT по курсу КР
@@ -262,6 +271,19 @@
                     </div>
                     <div class="w-16 h-16 shrink-0 rounded-2xl bg-sky-400/20 border border-iceBlue/30 flex items-center justify-center animate-float">
                         <i data-lucide="star" class="w-9 h-9 text-amber-300 fill-amber-300/30"></i>
+                    </div>
+                </div>
+            </section>
+
+            <!-- LIVE PURCHASES TICKER -->
+            <section class="glass-panel rounded-2xl py-2 px-3 border border-emerald-400/25 overflow-hidden ticker-wrap">
+                <div class="flex items-center gap-2">
+                    <span class="shrink-0 inline-flex items-center gap-1 text-[10px] font-display font-bold uppercase px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
+                        Live
+                    </span>
+                    <div class="overflow-hidden relative flex-1">
+                        <div id="live-ticker-track" class="ticker-track flex items-center gap-4 w-max text-[11px] text-slate-200 whitespace-nowrap"></div>
                     </div>
                 </div>
             </section>
@@ -305,6 +327,20 @@
             </section>
 
             <section id="products-grid" class="grid grid-cols-2 gap-3 pt-1"></section>
+
+            <!-- CUSTOMER REVIEWS SECTION -->
+            <section class="glass-panel rounded-3xl p-4 border border-sky-300/25 space-y-3">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="message-square-heart" class="w-4 h-4 text-neonCyan"></i>
+                        <h3 class="font-display text-xs font-black text-white">Отзывы покупателей</h3>
+                    </div>
+                    <span class="text-[11px] font-display font-bold text-amber-300 flex items-center gap-1">
+                        ★ 5.0 <span class="text-slate-400 font-sans font-normal">(140+ выдач)</span>
+                    </span>
+                </div>
+                <div id="reviews-list" class="space-y-2"></div>
+            </section>
         </main>
 
         <!-- VIEW 2: ORDERS HISTORY -->
@@ -425,6 +461,21 @@
                     </div>
                 </div>
 
+                <!-- PROMO CODE INPUT -->
+                <div class="space-y-1.5">
+                    <div class="flex items-center justify-between">
+                        <label class="text-xs font-semibold text-slate-300">Промокод (если есть)</label>
+                        <span class="text-[10px] text-iceBlue/80">ZIMAKRAK · -20% от 1000 сом</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <input id="promo-input" type="text" placeholder="Например: ZIMAKRAK" onkeydown="if(event.key==='Enter'){event.preventDefault();applyPromoCode();}" class="flex-1 bg-abyss border border-sky-300/25 rounded-xl px-3.5 py-2.5 text-xs font-display font-bold uppercase text-white placeholder:font-sans placeholder:font-normal placeholder:normal-case focus:outline-none focus:border-neonCyan">
+                        <button type="button" id="apply-promo-btn" onclick="applyPromoCode()" class="shrink-0 px-3.5 py-2.5 rounded-xl bg-sky-400/20 border border-sky-300/35 text-xs font-bold text-iceBlue hover:bg-sky-400/30 transition">
+                            Применить
+                        </button>
+                    </div>
+                    <p id="promo-status-msg" class="hidden text-[11px] font-semibold"></p>
+                </div>
+
                 <div class="space-y-2">
                     <label class="text-xs font-semibold text-slate-300">Способ оплаты (QR / Крипта)</label>
                     <div class="grid grid-cols-2 gap-2" id="payment-methods">
@@ -475,7 +526,10 @@
                     <div class="pt-2.5 border-t border-white/10 flex items-center justify-between">
                         <div>
                             <p class="text-[11px] text-slate-400">К оплате</p>
-                            <p id="modal-price-kgs" class="font-display text-lg font-black text-white">910 сом</p>
+                            <div class="flex items-baseline gap-2">
+                                <p id="modal-price-kgs" class="font-display text-lg font-black text-white">910 сом</p>
+                                <span id="modal-old-price-kgs" class="hidden text-xs font-mono line-through text-slate-400"></span>
+                            </div>
                         </div>
                         <div class="text-right">
                             <p class="text-[11px] text-slate-400">Эквивалент</p>
@@ -517,6 +571,10 @@
                     <div class="flex items-center justify-between">
                         <span class="text-slate-400">Товар</span>
                         <span id="receipt-item-title" class="font-display text-[11px] font-bold text-white text-right"></span>
+                    </div>
+                    <div id="receipt-promo-row" class="hidden flex items-center justify-between text-[11px]">
+                        <span class="text-slate-400">Промокод</span>
+                        <span id="receipt-promo-code" class="font-mono font-bold text-neonCyan"></span>
                     </div>
                     <div class="flex items-center justify-between">
                         <span class="text-slate-400">Сумма</span>
@@ -572,6 +630,41 @@
         const BOT_USERNAME = (urlParams.get('bot') || '').replace(/^@/, '');
         const SUPPORT_LINK = BOT_USERNAME ? `https://t.me/${BOT_USERNAME}` : '';
 
+        // Конфиг промокодов: ZIMAKRAK даёт 20% от 1000 сом и выше
+        const PROMO_CODES = {
+            'ZIMAKRAK': { discountPercent: 20, minKgs: 1000, label: 'Зимняя скидка -20%' }
+        };
+
+        const LIVE_PURCHASES = [
+            { user: '@al***', item: '500 Telegram Stars', time: '2 мин назад' },
+            { user: '@nu***', item: 'Telegram Premium 3 мес.', time: '5 мин назад' },
+            { user: '@be***', item: '1 000 Telegram Stars', time: '9 мин назад' },
+            { user: '@ai***', item: 'Telegram Premium 12 мес.', time: '14 мин назад' },
+            { user: '@da***', item: '2 500 Telegram Stars', time: '19 мин назад' },
+            { user: '@er***', item: 'Astral Shard (NFT)', time: '26 мин назад' }
+        ];
+
+        const CUSTOMER_REVIEWS = [
+            {
+                author: '@beka_kg',
+                badge: '500 Stars',
+                rating: 5,
+                text: 'Оплатил через MBank QR, скинул чек в бот — звёзды пришли меньше чем за 3 минуты.'
+            },
+            {
+                author: '@aigerim_b',
+                badge: 'Premium 6 мес.',
+                rating: 5,
+                text: 'Взяла подписку подарком со скидкой по промокоду, всё чётко и без лишних комиссий.'
+            },
+            {
+                author: '@nurlan_07',
+                badge: '1 000 Stars',
+                rating: 5,
+                text: 'Лучший курс по Кыргызстану, уже третий раз пополняю здесь себе и другу.'
+            }
+        ];
+
         function esc(v) {
             return String(v).replace(/[&<>"']/g, c => ({
                 '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -612,6 +705,38 @@
         const insideTelegram = Boolean(tg && (tg.initData || (tg.initDataUnsafe && tg.initDataUnsafe.user)));
         const launchedFromKeyboard = Boolean(tg && tg.initData && !(tg.initDataUnsafe && tg.initDataUnsafe.query_id));
         const isAdmin = currentUser.id !== null && ADMIN_IDS.includes(Number(currentUser.id));
+
+        function renderTickerAndReviews() {
+            const tickerTrack = document.getElementById('live-ticker-track');
+            if (tickerTrack) {
+                const doubled = [...LIVE_PURCHASES, ...LIVE_PURCHASES];
+                tickerTrack.innerHTML = doubled.map(entry => `
+                    <span class="inline-flex items-center gap-1.5">
+                        <span class="font-mono text-iceBlue font-semibold">${esc(entry.user)}</span>
+                        <span class="text-slate-400">купил</span>
+                        <span class="font-semibold text-white">${esc(entry.item)}</span>
+                        <span class="text-[10px] text-slate-400">(${esc(entry.time)})</span>
+                        <span class="text-sky-400/50 pl-2">•</span>
+                    </span>
+                `).join('');
+            }
+
+            const reviewsList = document.getElementById('reviews-list');
+            if (reviewsList) {
+                reviewsList.innerHTML = CUSTOMER_REVIEWS.map(r => `
+                    <div class="bg-abyss/80 border border-white/10 rounded-2xl p-3 space-y-1">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-1.5 min-w-0">
+                                <span class="font-mono text-[11px] font-bold text-iceBlue truncate">${esc(r.author)}</span>
+                                <span class="text-[10px] px-2 py-0.5 rounded bg-sky-400/15 text-neonCyan font-semibold shrink-0">${esc(r.badge)}</span>
+                            </div>
+                            <span class="text-[10px] text-amber-300 shrink-0">${'★'.repeat(r.rating)}</span>
+                        </div>
+                        <p class="text-[11px] text-slate-300 leading-relaxed">${esc(r.text)}</p>
+                    </div>
+                `).join('');
+            }
+        }
 
         function applyAdminPrivileges() {
             const idLabel = document.getElementById('profile-tg-id');
@@ -1012,6 +1137,7 @@
         const ORDERS_STORAGE_KEY = `kraken_shop_kg_orders_${currentUser.id || 'guest'}`;
         let selectedItem = null;
         let selectedPayment = 'MBank QR';
+        let activePromo = null; // { code, discountPercent, discountKgs, finalKgs }
         let ordersHistory = loadSavedOrders();
         let isSubmitting = false;
         let pendingOrder = null;
@@ -1030,6 +1156,75 @@
             try {
                 localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(ordersHistory));
             } catch (e) {}
+        }
+
+        function updateCheckoutPrices() {
+            if (!selectedItem) return;
+            const baseKgs = Number(selectedItem.priceKgs);
+            const priceEl = document.getElementById('modal-price-kgs');
+            const oldPriceEl = document.getElementById('modal-old-price-kgs');
+            const tonEl = document.getElementById('modal-price-ton');
+
+            if (activePromo && baseKgs >= activePromo.minKgs) {
+                const finalKgs = Math.floor(baseKgs * (100 - activePromo.discountPercent) / 100);
+                activePromo.finalKgs = finalKgs;
+                activePromo.discountKgs = baseKgs - finalKgs;
+                priceEl.textContent = `${finalKgs.toLocaleString('ru-RU')} сом`;
+                oldPriceEl.textContent = `${baseKgs.toLocaleString('ru-RU')} сом`;
+                oldPriceEl.classList.remove('hidden');
+                tonEl.textContent = `≈ ${(finalKgs / TON_RATE_KGS).toFixed(2)} TON`;
+            } else {
+                priceEl.textContent = `${baseKgs.toLocaleString('ru-RU')} сом`;
+                oldPriceEl.classList.add('hidden');
+                tonEl.textContent = `≈ ${selectedItem.priceTon}`;
+            }
+        }
+
+        function applyPromoCode() {
+            if (!selectedItem) return;
+            triggerHaptic('light');
+            const input = document.getElementById('promo-input');
+            const msgEl = document.getElementById('promo-status-msg');
+            const code = input.value.trim().toUpperCase();
+
+            if (!code) {
+                activePromo = null;
+                msgEl.classList.add('hidden');
+                updateCheckoutPrices();
+                return;
+            }
+
+            const promoCfg = PROMO_CODES[code];
+            if (!promoCfg) {
+                activePromo = null;
+                updateCheckoutPrices();
+                msgEl.textContent = 'Промокод не найден';
+                msgEl.className = 'text-[11px] font-semibold text-rose-400';
+                return;
+            }
+
+            const baseKgs = Number(selectedItem.priceKgs);
+            if (baseKgs < promoCfg.minKgs) {
+                activePromo = null;
+                updateCheckoutPrices();
+                msgEl.textContent = `Промокод ${code} действует для заказов от ${promoCfg.minKgs.toLocaleString('ru-RU')} сом`;
+                msgEl.className = 'text-[11px] font-semibold text-amber-300';
+                return;
+            }
+
+            const finalKgs = Math.floor(baseKgs * (100 - promoCfg.discountPercent) / 100);
+            activePromo = {
+                code: code,
+                discountPercent: promoCfg.discountPercent,
+                minKgs: promoCfg.minKgs,
+                discountKgs: baseKgs - finalKgs,
+                finalKgs: finalKgs
+            };
+            updateCheckoutPrices();
+            triggerHaptic('success');
+            msgEl.textContent = `Применён ${code}: скидка ${promoCfg.discountPercent}% (-${activePromo.discountKgs.toLocaleString('ru-RU')} сом)`;
+            msgEl.className = 'text-[11px] font-semibold text-emerald-400';
+            showToast(`Промокод ${code} активирован!`);
         }
 
         function renderQrMatrix(method) {
@@ -1087,6 +1282,12 @@
             selectedItem = item;
             pendingOrder = null;
             isSubmitting = false;
+            activePromo = null;
+
+            const promoInput = document.getElementById('promo-input');
+            const promoMsg = document.getElementById('promo-status-msg');
+            if (promoInput) promoInput.value = '';
+            if (promoMsg) promoMsg.classList.add('hidden');
 
             const successView = document.getElementById('checkout-success-view');
             successView.classList.remove('apple-pay-confirmed');
@@ -1106,8 +1307,7 @@
 
             document.getElementById('modal-item-badge').textContent = item.badge;
             document.getElementById('modal-item-title').textContent = item.title;
-            document.getElementById('modal-price-kgs').textContent = `${item.priceKgs.toLocaleString('ru-RU')} сом`;
-            document.getElementById('modal-price-ton').textContent = `≈ ${item.priceTon}`;
+            updateCheckoutPrices();
             renderQrMatrix(selectedPayment);
 
             const modal = document.getElementById('checkout-modal');
@@ -1175,33 +1375,28 @@
             if (!BOT_USERNAME) return null;
             const num = String(orderPayload.order_id || '').replace(/^KRK-/, '');
             const payIdx = Math.max(0, PAYMENT_ORDER.indexOf(orderPayload.payment_method));
-            const startParam = `o-${num}-${orderPayload.item_id}-${cleanUsername}-${payIdx}`;
+            const promoPart = orderPayload.promo_code ? `-${orderPayload.promo_code}` : '';
+            const startParam = `o-${num}-${orderPayload.item_id}-${cleanUsername}-${payIdx}${promoPart}`;
             if (startParam.length > 64) return null;
             return `https://t.me/${BOT_USERNAME}?start=${encodeURIComponent(startParam)}`;
         }
 
         function deliverOrderToBot(orderPayload, cleanUsername) {
-            // 1. Клавиатурная WebApp-кнопка: надёжно передаёт JSON напрямую в handle_web_app_order
             if (launchedFromKeyboard && tg && typeof tg.sendData === 'function') {
                 tg.sendData(JSON.stringify(orderPayload));
                 return true;
             }
-
-            // 2. Fallback через deep link t.me/bot?start=o-... (работает даже при открытии из Menu Button или ссылки)
             const deepLink = buildDeepLink(orderPayload, cleanUsername);
             if (deepLink) {
                 openExternalTelegram(deepLink);
                 return true;
             }
-
-            // 3. Если запущено из WebApp без BOT_USERNAME и без keyboard sendData
             if (tg && typeof tg.sendData === 'function') {
                 try {
                     tg.sendData(JSON.stringify(orderPayload));
                     return true;
                 } catch (e) {}
             }
-
             return false;
         }
 
@@ -1235,7 +1430,10 @@
             isSubmitting = true;
             triggerHaptic('success');
 
+            const finalKgs = activePromo ? activePromo.finalKgs : selectedItem.priceKgs;
+            const finalTon = activePromo ? ((finalKgs / TON_RATE_KGS).toFixed(2) + ' TON') : selectedItem.priceTon;
             const timestamp = new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+
             const orderPayload = {
                 shop: 'Kraken Shop KG',
                 order_id: 'KRK-' + Math.floor(100000 + Math.random() * 900000),
@@ -1244,8 +1442,9 @@
                 recipient: '@' + rawUser,
                 payment_method: selectedPayment,
                 status: 'Ожидает проверки',
-                amount_kgs: selectedItem.priceKgs,
-                price_ton: selectedItem.priceTon,
+                amount_kgs: finalKgs,
+                price_ton: finalTon,
+                promo_code: activePromo ? activePromo.code : '',
                 timestamp: timestamp
             };
 
@@ -1264,6 +1463,14 @@
             document.getElementById('receipt-item-title').textContent = orderPayload.title;
             document.getElementById('receipt-amount-kgs').textContent = `${orderPayload.amount_kgs.toLocaleString('ru-RU')} сом`;
             document.getElementById('receipt-timestamp').textContent = timestamp;
+
+            const promoRow = document.getElementById('receipt-promo-row');
+            if (activePromo) {
+                document.getElementById('receipt-promo-code').textContent = `${activePromo.code} (-${activePromo.discountPercent}%)`;
+                promoRow.classList.remove('hidden');
+            } else {
+                promoRow.classList.add('hidden');
+            }
             refreshIcons();
 
             setTimeout(() => {
@@ -1323,7 +1530,7 @@
             list.innerHTML = ordersHistory.map(o => `
                 <div class="glass-panel rounded-2xl p-3.5 flex items-center justify-between gap-2 border border-sky-300/20">
                     <div class="min-w-0">
-                        <span class="text-[10px] font-mono text-iceBlue">${esc(o.order_id)} · ${esc(o.status || 'Оформлен')}</span>
+                        <span class="text-[10px] font-mono text-iceBlue">${esc(o.order_id)} · ${esc(o.status || 'Оформлен')}${o.promo_code ? ' · ' + esc(o.promo_code) : ''}</span>
                         <h4 class="font-display text-xs font-extrabold text-white mt-1 truncate">${esc(o.title)}</h4>
                         <p class="text-[11px] text-slate-400 mt-0.5 truncate">Для ${esc(o.recipient)} · ${esc(o.payment_method)}</p>
                     </div>
@@ -1356,6 +1563,7 @@
             applyAdminPrivileges();
             if (SUPPORT_LINK) document.getElementById('support-btn').classList.remove('hidden');
             if (BOT_USERNAME && currentUser.id) document.getElementById('ref-btn').classList.remove('hidden');
+            renderTickerAndReviews();
             refreshIcons();
             initSnowfall();
             renderProducts();
