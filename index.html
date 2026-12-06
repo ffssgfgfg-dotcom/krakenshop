@@ -3,22 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <!-- Запрет кэширования страницы -->
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
     <title>Kraken Shop KG — Telegram Mini App</title>
-    <!-- Telegram WebApp SDK -->
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@0.469.0"></script>
-    <!-- Google Fonts: Unbounded + Rubik -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800;900&display=swap" rel="stylesheet">
-    
+
     <script>
         tailwind.config = {
             darkMode: 'class',
@@ -39,21 +34,11 @@
                     },
                     animation: {
                         'float': 'float 4s ease-in-out infinite',
-                        'pulse-glow': 'pulseGlow 3s ease-in-out infinite',
-                        'shimmer': 'shimmer 3s linear infinite',
                     },
                     keyframes: {
                         float: {
                             '0%, 100%': { transform: 'translateY(0px)' },
                             '50%': { transform: 'translateY(-7px)' },
-                        },
-                        pulseGlow: {
-                            '0%, 100%': { opacity: '0.65', transform: 'scale(1)' },
-                            '50%': { opacity: '1', transform: 'scale(1.05)' },
-                        },
-                        shimmer: {
-                            '0%': { backgroundPosition: '-200% 0' },
-                            '100%': { backgroundPosition: '200% 0' },
                         }
                     }
                 }
@@ -233,7 +218,7 @@
 
     <!-- 2. MAIN APPLICATION CONTAINER -->
     <div id="app-content" class="max-w-md w-full mx-auto px-4 pt-3 pb-28 space-y-4 opacity-0 transition-opacity duration-500">
-        
+
         <!-- Top Header -->
         <header class="glass-panel rounded-2xl px-3.5 py-2.5 flex items-center justify-between">
             <div class="flex items-center gap-2.5 min-w-0">
@@ -388,15 +373,6 @@
     <nav id="bottom-nav" class="fixed bottom-0 inset-x-0 z-30 glass-nav max-w-md mx-auto px-6 pt-2 pb-2.5 flex items-center justify-around overflow-visible">
         <div class="pointer-events-none absolute -top-2.5 left-2 right-2 h-4 z-20">
             <div class="w-full h-2.5 rounded-t-2xl rounded-b-md bg-gradient-to-b from-white via-sky-100 to-sky-300/40 shadow-[0_2px_10px_rgba(186,230,253,0.45)]"></div>
-            <svg class="w-full h-3.5 -mt-0.5 opacity-90" viewBox="0 0 360 14" preserveAspectRatio="none">
-                <path d="M0,0 L360,0 L360,2 Q342,11 334,2 Q305,13 296,2 Q262,9 252,2 Q215,14 205,2 Q165,10 155,2 Q118,13 108,2 Q70,9 60,2 Q28,12 18,2 Z" fill="url(#bottomNavIcicle)"/>
-                <defs>
-                    <linearGradient id="bottomNavIcicle" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
-                        <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0.2"/>
-                    </linearGradient>
-                </defs>
-            </svg>
         </div>
 
         <button id="nav-shop" onclick="switchTab('shop', this)" onmouseenter="shedNavSnow(this)" class="nav-item flex flex-col items-center gap-1 text-neonCyan transition relative pt-1">
@@ -418,7 +394,7 @@
     <!-- 4. CHECKOUT & QR PAYMENT DRAWER -->
     <div id="checkout-modal" class="fixed inset-0 z-50 hidden">
         <div id="checkout-backdrop" onclick="closeCheckout()" class="bottom-sheet-backdrop fixed inset-0 bg-black/75 opacity-0"></div>
-        
+
         <div id="checkout-panel" class="bottom-sheet-panel fixed bottom-0 inset-x-0 max-w-md mx-auto bg-ocean border-t border-sky-300/40 rounded-t-3xl p-5 translate-y-full shadow-2xl max-h-[92vh] overflow-y-auto snow-cap-top">
             <div class="w-12 h-1.5 bg-slate-600 rounded-full mx-auto mb-4"></div>
 
@@ -439,7 +415,7 @@
                 <div class="space-y-1.5">
                     <div class="flex items-center justify-between">
                         <label class="text-xs font-semibold text-slate-300">Кому отправить (Telegram @username)</label>
-                        <button onclick="fillMyUsername()" class="text-[11px] font-bold text-neonCyan hover:underline">
+                        <button type="button" onclick="fillMyUsername()" class="text-[11px] font-bold text-neonCyan hover:underline">
                             Купить себе
                         </button>
                     </div>
@@ -474,7 +450,7 @@
                 <div class="bg-abyss/95 rounded-2xl p-3.5 border border-sky-300/25 space-y-3">
                     <div class="flex items-center gap-3.5">
                         <div class="w-24 h-24 shrink-0 rounded-2xl bg-white p-2 shadow-inner border border-sky-200 flex items-center justify-center relative">
-                            <svg id="qr-matrix-svg" viewBox="0 0 21 21" class="w-full h-full shape-rendering-crispEdges"></svg>
+                            <svg id="qr-matrix-svg" viewBox="0 0 24 24" class="w-full h-full"></svg>
                             <span class="w-5 h-5 rounded-md bg-abyss text-iceBlue font-display text-[8px] font-black flex items-center justify-center absolute shadow">K</span>
                         </div>
 
@@ -499,24 +475,22 @@
                     <div class="pt-2.5 border-t border-white/10 flex items-center justify-between">
                         <div>
                             <p class="text-[11px] text-slate-400">К оплате</p>
-                            <p id="modal-price-kgs" class="font-display text-lg font-black text-white">925 сом</p>
+                            <p id="modal-price-kgs" class="font-display text-lg font-black text-white">910 сом</p>
                         </div>
                         <div class="text-right">
                             <p class="text-[11px] text-slate-400">Эквивалент</p>
-                            <p id="modal-price-ton" class="text-xs font-bold text-iceBlue">≈ 1.95 TON</p>
+                            <p id="modal-price-ton" class="text-xs font-bold text-iceBlue">≈ 1.90 TON</p>
                         </div>
                     </div>
                 </div>
 
-                <button onclick="submitOrder()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-white via-sky-300 to-neonCyan text-abyss font-display font-black text-xs shadow-[0_0_25px_rgba(56,189,248,0.4)] active:scale-98 transition inline-flex items-center justify-center gap-2">
+                <button id="submit-order-btn" type="button" onclick="submitOrder()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-white via-sky-300 to-neonCyan text-abyss font-display font-black text-xs shadow-[0_0_25px_rgba(56,189,248,0.4)] active:scale-98 transition inline-flex items-center justify-center gap-2">
                     <i data-lucide="shield-check" class="w-4 h-4 stroke-[2.4]"></i>
                     <span>Я оплатил · Подтвердить</span>
                 </button>
             </div>
 
             <div id="checkout-success-view" class="hidden space-y-4 text-center py-2 relative overflow-hidden">
-                <canvas id="payment-burst-canvas" class="pointer-events-none absolute inset-x-0 top-0 w-full h-44 z-10"></canvas>
-
                 <div class="relative w-20 h-20 mx-auto flex items-center justify-center">
                     <div class="apple-ripple"></div>
                     <div class="w-20 h-20 rounded-full bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center shadow-[0_0_30px_rgba(16,185,129,0.35)]">
@@ -529,15 +503,15 @@
 
                 <div class="receipt-reveal space-y-1">
                     <span class="inline-flex items-center gap-1 text-[10px] font-display font-bold uppercase px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
-                        Оплата подтверждена
+                        Заявка сформирована
                     </span>
-                    <h3 class="font-display text-base font-black text-white pt-1">Готово! Заказ оформлен</h3>
+                    <h3 class="font-display text-base font-black text-white pt-1">Отправляем в бот</h3>
                     <p id="success-subtitle" class="text-xs text-slate-300">Получатель: @username · MBank QR</p>
                 </div>
 
                 <div class="receipt-reveal text-left bg-abyss/95 rounded-2xl p-3.5 border border-emerald-400/25 space-y-2 text-xs">
                     <div class="flex items-center justify-between text-[11px] text-slate-400">
-                        <span>Чек заказа</span>
+                        <span>Номер заказа</span>
                         <span id="receipt-order-id" class="font-mono text-emerald-300 font-bold">KRK-000000</span>
                     </div>
                     <div class="flex items-center justify-between">
@@ -554,14 +528,14 @@
                     </div>
                 </div>
 
-                <button onclick="closeCheckout()" class="receipt-reveal w-full py-3 rounded-xl bg-gradient-to-r from-emerald-400 to-teal-300 text-abyss font-display font-extrabold text-xs shadow-lg active:scale-98 transition">
-                    В магазин · Чек сохранён в истории
+                <button type="button" onclick="completeOrderTransfer()" class="receipt-reveal w-full py-3 rounded-xl bg-gradient-to-r from-emerald-400 to-teal-300 text-abyss font-display font-extrabold text-xs shadow-lg active:scale-98 transition">
+                    Перейти в чат с ботом и отправить чек
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- 5. ADMIN PHOTO MANAGER MODAL (ТОЛЬКО ДЛЯ АДМИНА) -->
+    <!-- 5. ADMIN PHOTO MANAGER MODAL -->
     <div id="photo-manager-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
         <div class="max-w-md w-full bg-ocean border border-amber-400/40 rounded-3xl p-5 space-y-4 max-h-[85vh] overflow-y-auto shadow-2xl">
             <div class="flex items-center justify-between border-b border-white/10 pb-3">
@@ -571,42 +545,44 @@
                         <span>Админ-панель: Фото витрины</span>
                     </h3>
                     <p class="text-[11px] text-slate-300 mt-1">
-                        Предпросмотр только у вас. Чтобы фото видели все — положите файл в папку <code class="px-1.5 py-0.5 bg-abyss rounded text-neonCyan font-mono">images/</code> репозитория (или отправьте боту фото с подписью-ID товара)
+                        Предпросмотр только у вас. Для всех покупателей сохраните файл в <code class="px-1.5 py-0.5 bg-abyss rounded text-neonCyan font-mono">images/</code> или отправьте фото боту с подписью-ID товара.
                     </p>
                 </div>
                 <button onclick="closePhotoManager()" class="p-2 rounded-xl bg-white/5 text-slate-400 hover:text-white flex items-center justify-center">
                     <i data-lucide="x" class="w-4 h-4"></i>
                 </button>
             </div>
-
             <div id="photo-slots-list" class="space-y-2.5"></div>
-
             <button onclick="closePhotoManager()" class="w-full py-3 rounded-xl bg-gradient-to-r from-amber-400 to-amber-300 text-abyss font-display font-extrabold text-xs shadow-lg">
                 Готово
             </button>
         </div>
     </div>
 
-    <!-- Custom Toast Notification -->
+    <!-- Toast -->
     <div id="toast-box" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300">
         <div id="toast-text" class="px-4 py-2.5 rounded-xl bg-slate-900/95 border border-sky-300/40 text-xs font-bold text-white shadow-2xl backdrop-blur-md">
             Уведомление
         </div>
     </div>
 
-    <!-- JAVASCRIPT APPLICATION LOGIC -->
     <script>
         const ADMIN_IDS = [7767734815];
+        const urlParams = new URLSearchParams(window.location.search);
+        const BOT_USERNAME = (urlParams.get('bot') || '').replace(/^@/, '');
+        const SUPPORT_LINK = BOT_USERNAME ? `https://t.me/${BOT_USERNAME}` : '';
 
         function esc(v) {
-            return String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+            return String(v).replace(/[&<>"']/g, c => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[c]));
         }
 
         function refreshIcons() {
             if (window.lucide) window.lucide.createIcons();
         }
 
-        const tg = window.Telegram ? window.Telegram.WebApp : null;
+        const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
         let currentUser = {
             id: null,
             username: 'kraken_buyer',
@@ -615,23 +591,26 @@
         };
 
         if (tg) {
-            tg.ready();
-            tg.expand();
-            if (tg.setHeaderColor) tg.setHeaderColor('#060b19');
-            if (tg.setBackgroundColor) tg.setBackgroundColor('#060b19');
+            try {
+                tg.ready();
+                tg.expand();
+                if (tg.setHeaderColor) tg.setHeaderColor('#060b19');
+                if (tg.setBackgroundColor) tg.setBackgroundColor('#060b19');
+            } catch (e) {}
 
             if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
+                const u = tg.initDataUnsafe.user;
                 currentUser = {
-                    id: tg.initDataUnsafe.user.id,
-                    username: tg.initDataUnsafe.user.username || '',
-                    hasUsername: Boolean(tg.initDataUnsafe.user.username),
-                    first_name: tg.initDataUnsafe.user.first_name || 'Покупатель'
+                    id: u.id,
+                    username: u.username || '',
+                    hasUsername: Boolean(u.username),
+                    first_name: u.first_name || 'Покупатель'
                 };
             }
         }
 
+        const insideTelegram = Boolean(tg && (tg.initData || (tg.initDataUnsafe && tg.initDataUnsafe.user)));
         const launchedFromKeyboard = Boolean(tg && tg.initData && !(tg.initDataUnsafe && tg.initDataUnsafe.query_id));
-        const insideTelegram = Boolean(tg && tg.initData);
         const isAdmin = currentUser.id !== null && ADMIN_IDS.includes(Number(currentUser.id));
 
         function applyAdminPrivileges() {
@@ -640,16 +619,11 @@
             const statusBox = document.getElementById('status-card-box');
             const avatarBox = document.getElementById('profile-avatar-box');
 
-            if (currentUser.id) {
-                idLabel.textContent = `Telegram ID: ${currentUser.id}`;
-            } else {
-                idLabel.textContent = `Открыто вне Telegram`;
-            }
+            idLabel.textContent = currentUser.id ? `Telegram ID: ${currentUser.id}` : 'Открыто вне Telegram';
 
             if (isAdmin) {
                 document.getElementById('admin-header-photo-btn').classList.remove('hidden');
                 document.getElementById('admin-profile-photo-btn').classList.remove('hidden');
-
                 statusBadge.textContent = '👑 Администратор';
                 statusBadge.className = 'font-display text-xs font-black text-amber-400 mt-1';
                 statusBox.className = 'bg-amber-500/10 rounded-2xl p-3 border border-amber-400/40';
@@ -658,23 +632,21 @@
         }
 
         let snowIntensity = 'normal';
-        const pointerPos = { x: -9999, y: -9999 };
         const crumbleParticles = [];
-
-        window.addEventListener('pointermove', (e) => {
-            pointerPos.x = e.clientX;
-            pointerPos.y = e.clientY;
-        }, { passive: true });
 
         function spawnSnowCrumbleAt(x, y, count = 18) {
             for (let i = 0; i < count; i++) {
                 const angle = (Math.random() - 0.5) * Math.PI * 1.15 + Math.PI * 0.5;
                 const speed = Math.random() * 2.2 + 0.7;
                 crumbleParticles.push({
-                    x: x + (Math.random() - 0.5) * 28, y: y + (Math.random() - 0.5) * 8,
+                    x: x + (Math.random() - 0.5) * 28,
+                    y: y + (Math.random() - 0.5) * 8,
                     vx: Math.cos(angle) * speed * (Math.random() > 0.5 ? 1 : -1) * 0.65,
                     vy: Math.sin(angle) * speed * 0.75 + 0.5,
-                    r: Math.random() * 2.6 + 1.1, alpha: 1, decay: Math.random() * 0.018 + 0.014, gravity: 0.065
+                    r: Math.random() * 2.6 + 1.1,
+                    alpha: 1,
+                    decay: Math.random() * 0.018 + 0.014,
+                    gravity: 0.065
                 });
             }
         }
@@ -701,10 +673,13 @@
             });
 
             const flakes = Array.from({ length: 85 }, () => ({
-                x: Math.random() * width, y: Math.random() * height,
-                r: Math.random() * 3.2 + 1.1, speedY: Math.random() * 1.1 + 0.45,
-                speedX: Math.random() * 0.6 - 0.3, pushX: 0, pushY: 0,
-                opacity: Math.random() * 0.65 + 0.25, swing: Math.random() * Math.PI * 2
+                x: Math.random() * width,
+                y: Math.random() * height,
+                r: Math.random() * 3.2 + 1.1,
+                speedY: Math.random() * 1.1 + 0.45,
+                speedX: Math.random() * 0.6 - 0.3,
+                opacity: Math.random() * 0.65 + 0.25,
+                swing: Math.random() * Math.PI * 2
             }));
 
             function renderSnow() {
@@ -768,10 +743,8 @@
             } catch (e) {}
         }
 
-        const STARS_RATE_CENTS = 185; // 1.85 сом за Star (целые числа, как на сервере)
+        const STARS_RATE_CENTS = 185;
         const starsPrice = (n) => Math.ceil((n * STARS_RATE_CENTS) / 100);
-        const SUPPORT_LINK = ''; // например 'https://t.me/your_support' — кнопка появится в профиле
-        const BOT_USERNAME = ''; // например 'KrakenShopKG_bot' — появится реф. ссылка
         const TON_RATE_KGS = 478;
 
         const catalogItems = [
@@ -812,29 +785,46 @@
                     bar.style.width = step.p + '%';
                     percent.textContent = step.p + '%';
                     status.textContent = step.text;
-                }, (idx + 1) * 350);
+                }, (idx + 1) * 300);
             });
 
             setTimeout(() => {
                 splash.classList.add('opacity-0');
                 app.classList.remove('opacity-0');
-                setTimeout(() => splash.classList.add('hidden'), 400);
-            }, 1300);
+                setTimeout(() => splash.classList.add('hidden'), 350);
+            }, 1100);
+        }
+
+        function openExternalTelegram(url) {
+            if (!url) {
+                showToast('Ссылка на бота пока не задана');
+                return;
+            }
+            if (tg && tg.openTelegramLink) tg.openTelegramLink(url);
+            else window.open(url, '_blank', 'noopener,noreferrer');
         }
 
         function openSupport() {
             triggerHaptic('light');
-            if (tg && tg.openTelegramLink) tg.openTelegramLink(SUPPORT_LINK); else window.open(SUPPORT_LINK, '_blank');
+            openExternalTelegram(SUPPORT_LINK);
         }
+
         function shareReferral() {
             triggerHaptic('light');
+            if (!BOT_USERNAME) {
+                showToast('Откройте «🤝 Рефералы» в чате с ботом');
+                return;
+            }
             const link = `https://t.me/${BOT_USERNAME}?start=ref_${currentUser.id || ''}`;
-            const url = `https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent('Kraken Shop KG — Stars, Premium и NFT по курсу КР')}`;
-            if (tg && tg.openTelegramLink) tg.openTelegramLink(url); else window.open(url, '_blank');
+            const shareUrl = `https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent('Kraken Shop KG — Stars, Premium и NFT по курсу КР')}`;
+            openExternalTelegram(shareUrl);
         }
+
         function closeToChat() {
             triggerHaptic('light');
-            if (tg && tg.close) tg.close(); else showToast('Откройте чат с ботом в Telegram');
+            if (tg && tg.close) tg.close();
+            else if (BOT_USERNAME) openExternalTelegram(`https://t.me/${BOT_USERNAME}`);
+            else showToast('Откройте чат с ботом в Telegram');
         }
 
         function replaySplash() {
@@ -849,16 +839,13 @@
             activeCategory = cat;
 
             document.querySelectorAll('.cat-btn').forEach(btn => {
-                if (btn.dataset.cat === cat) {
-                    btn.className = 'cat-btn active snow-pill shrink-0 px-3.5 py-2 rounded-full text-xs font-bold bg-gradient-to-r from-sky-300 to-neonCyan text-abyss shadow-md transition inline-flex items-center gap-1.5';
-                } else {
-                    btn.className = 'cat-btn shrink-0 px-3.5 py-2 rounded-full text-xs font-semibold bg-card text-slate-200 border border-sky-300/15 hover:border-sky-300/40 transition inline-flex items-center gap-1.5';
-                }
+                btn.className = btn.dataset.cat === cat
+                    ? 'cat-btn active snow-pill shrink-0 px-3.5 py-2 rounded-full text-xs font-bold bg-gradient-to-r from-sky-300 to-neonCyan text-abyss shadow-md transition inline-flex items-center gap-1.5'
+                    : 'cat-btn shrink-0 px-3.5 py-2 rounded-full text-xs font-semibold bg-card text-slate-200 border border-sky-300/15 hover:border-sky-300/40 transition inline-flex items-center gap-1.5';
             });
 
             const customBox = document.getElementById('custom-stars-box');
-            if (cat === 'all' || cat === 'stars') customBox.classList.remove('hidden');
-            else customBox.classList.add('hidden');
+            customBox.classList.toggle('hidden', !(cat === 'all' || cat === 'stars'));
 
             renderProducts();
             refreshIcons();
@@ -893,11 +880,11 @@
             grid.innerHTML = filtered.map(item => {
                 const imgSrc = customUploadedImages[item.id] || item.imagePath;
                 return `
-                <div onclick="openCheckout('${item.id}')"
+                <div onclick="openCheckout('${esc(item.id)}')"
                      onpointermove="handleCardTilt(event, this)"
                      onpointerenter="crumbleCardSnow(this)"
                      onpointerleave="resetCardTilt(this)"
-                     class="showcase-card cursor-pointer rounded-2xl bg-gradient-to-b ${item.accent} bg-card p-3.5 border flex flex-col justify-between relative overflow-visible shadow-xl">
+                     class="showcase-card cursor-pointer rounded-2xl bg-gradient-to-b ${esc(item.accent)} bg-card p-3.5 border flex flex-col justify-between relative overflow-visible shadow-xl">
                     <div class="card-snow-drift">
                         <div class="w-full h-2.5 rounded-t-2xl rounded-b-md bg-gradient-to-b from-white via-sky-100 to-sky-200/40"></div>
                     </div>
@@ -905,22 +892,22 @@
                     <div class="space-y-2.5 relative z-10">
                         <div class="flex items-center justify-between">
                             <span class="text-[10px] font-display font-bold uppercase px-2 py-0.5 rounded-md bg-abyss/75 text-iceBlue border border-sky-300/20">
-                                ${item.badge}
+                                ${esc(item.badge)}
                             </span>
                         </div>
                         <div class="card-media h-20 rounded-xl bg-abyss/60 border border-white/5 flex items-center justify-center overflow-hidden p-2">
-                            <img src="${imgSrc}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-full h-full object-contain rounded-lg" alt="${item.title}">
+                            <img src="${esc(imgSrc)}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-full h-full object-contain rounded-lg" alt="${esc(item.title)}">
                             <div style="display:none;" class="w-full h-full items-center justify-center">${item.iconSvg}</div>
                         </div>
                         <div>
-                            <h3 class="font-display text-xs font-extrabold text-white leading-tight">${item.title}</h3>
-                            <p class="text-[11px] text-slate-400 mt-0.5 line-clamp-1">${item.subtitle}</p>
+                            <h3 class="font-display text-xs font-extrabold text-white leading-tight">${esc(item.title)}</h3>
+                            <p class="text-[11px] text-slate-400 mt-0.5 line-clamp-1">${esc(item.subtitle)}</p>
                         </div>
                     </div>
                     <div class="pt-3 mt-3 border-t border-white/10 flex items-center justify-between relative z-10">
                         <div>
                             <p class="font-display text-sm font-black text-white">${item.priceKgs.toLocaleString('ru-RU')} сом</p>
-                            <p class="text-[10px] font-semibold text-iceBlue">${item.priceTon}</p>
+                            <p class="text-[10px] font-semibold text-iceBlue">${esc(item.priceTon)}</p>
                         </div>
                         <span class="card-cta-plus w-8 h-8 rounded-xl bg-sky-400/20 border border-sky-300/35 text-neonCyan flex items-center justify-center">
                             <i data-lucide="plus" class="w-4 h-4"></i>
@@ -935,8 +922,7 @@
             const input = document.getElementById('custom-stars-input');
             const label = document.getElementById('custom-stars-price-label');
             const count = Math.max(0, parseInt(input.value, 10) || 0);
-            const kgs = starsPrice(count);
-            label.textContent = `${kgs.toLocaleString('ru-RU')} сом`;
+            label.textContent = `${starsPrice(count).toLocaleString('ru-RU')} сом`;
         }
 
         function buyCustomStars() {
@@ -947,12 +933,15 @@
                 return;
             }
             const kgs = starsPrice(count);
-            const ton = (kgs / TON_RATE_KGS).toFixed(2) + ' TON';
-
             openCheckoutCustom({
-                id: 'stars_custom_' + count, category: 'stars', badge: 'Stars · Свой пакет',
-                title: `${count.toLocaleString('ru-RU')} Telegram Stars`, subtitle: 'Индивидуальное пополнение',
-                priceKgs: kgs, priceTon: ton, iconSvg: catalogItems[1].iconSvg
+                id: 'stars_custom_' + count,
+                category: 'stars',
+                badge: 'Stars · Свой пакет',
+                title: `${count.toLocaleString('ru-RU')} Telegram Stars`,
+                subtitle: 'Индивидуальное пополнение',
+                priceKgs: kgs,
+                priceTon: (kgs / TON_RATE_KGS).toFixed(2) + ' TON',
+                iconSvg: catalogItems[1].iconSvg
             });
         }
 
@@ -975,14 +964,14 @@
                 return `
                 <div class="bg-abyss/90 border border-sky-300/20 rounded-2xl p-3 flex items-center justify-between gap-2.5">
                     <div class="min-w-0">
-                        <p class="font-display text-xs font-bold text-white truncate">${item.title}</p>
-                        <p class="text-[11px] font-mono text-neonCyan truncate">${item.imagePath}</p>
+                        <p class="font-display text-xs font-bold text-white truncate">${esc(item.title)}</p>
+                        <p class="text-[11px] font-mono text-neonCyan truncate">${esc(item.imagePath)}</p>
                     </div>
                     <div class="flex items-center gap-1.5 shrink-0">
-                        ${hasCustom ? `<button onclick="resetCustomPhoto('${item.id}')" class="px-2.5 py-1.5 rounded-xl bg-rose-500/20 text-rose-300 text-[11px] font-bold">Сброс</button>` : ''}
+                        ${hasCustom ? `<button onclick="resetCustomPhoto('${esc(item.id)}')" class="px-2.5 py-1.5 rounded-xl bg-rose-500/20 text-rose-300 text-[11px] font-bold">Сброс</button>` : ''}
                         <label class="cursor-pointer px-3 py-1.5 rounded-xl bg-sky-400/20 border border-sky-300/35 text-iceBlue text-[11px] font-bold hover:bg-sky-400/30 transition">
                             Выбрать
-                            <input type="file" accept="image/*" class="hidden" onchange="handleSlotFileUpload(event, '${item.id}')">
+                            <input type="file" accept="image/*" class="hidden" onchange="handleSlotFileUpload(event, '${esc(item.id)}')">
                         </label>
                     </div>
                 </div>
@@ -1012,17 +1001,20 @@
             showToast('Сброшено');
         }
 
+        const PAYMENT_ORDER = ['MBank QR', 'О!Деньги QR', 'Элсом QR', 'CryptoBot'];
         const PAYMENT_DETAILS_CONFIG = {
-            'MBank QR': { badge: 'MBank QR', requisite: '+996 555 808 900', seed: 17, qrImage: 'qr/mbank.png' },
-            'О!Деньги QR': { badge: 'О!Деньги QR', requisite: '+996 705 808 901', seed: 31, qrImage: 'qr/odengi.png' },
-            'Элсом QR': { badge: 'Элсом QR', requisite: '+996 999 808 902', seed: 47, qrImage: 'qr/elsom.png' },
-            'CryptoBot': { badge: 'CryptoBot · TON/USDT', requisite: '@KrakenShopKG_PayBot', seed: 73, qrImage: 'qr/cryptobot.png' }
+            'MBank QR': { badge: 'MBank QR', requisite: '+996 555 808 900', qrImage: 'qr/mbank.png' },
+            'О!Деньги QR': { badge: 'О!Деньги QR', requisite: '+996 705 808 901', qrImage: 'qr/odengi.png' },
+            'Элсом QR': { badge: 'Элсом QR', requisite: '+996 999 808 902', qrImage: 'qr/elsom.png' },
+            'CryptoBot': { badge: 'CryptoBot · TON/USDT', requisite: '@KrakenShopKG_PayBot', qrImage: 'qr/cryptobot.png' }
         };
 
         const ORDERS_STORAGE_KEY = `kraken_shop_kg_orders_${currentUser.id || 'guest'}`;
         let selectedItem = null;
         let selectedPayment = 'MBank QR';
         let ordersHistory = loadSavedOrders();
+        let isSubmitting = false;
+        let pendingOrder = null;
 
         function loadSavedOrders() {
             try {
@@ -1044,7 +1036,6 @@
             const box = document.getElementById('qr-matrix-svg');
             if (!box) return;
             const cfg = PAYMENT_DETAILS_CONFIG[method] || PAYMENT_DETAILS_CONFIG['MBank QR'];
-            // Настоящий QR: положите файл (qr/mbank.png и т.д.) рядом с index.html. Нет файла — покажем плитку-заглушку.
             const holder = box.parentElement;
             let img = holder.querySelector('img.real-qr');
             if (!img) {
@@ -1054,12 +1045,13 @@
             }
             box.style.display = 'block';
             img.style.display = 'none';
-            box.setAttribute('viewBox', '0 0 24 24');
             box.innerHTML = '<rect x="3" y="2" width="18" height="20" rx="3" fill="none" stroke="#060b19" stroke-width="1.6"/><circle cx="12" cy="18" r="1.2" fill="#060b19"/><text x="12" y="12" text-anchor="middle" font-size="4" font-weight="700" fill="#060b19">QR</text>';
             img.onload = () => { img.style.display = 'block'; box.style.display = 'none'; };
             img.onerror = () => { img.style.display = 'none'; box.style.display = 'block'; };
             img.src = cfg.qrImage;
-            holder.querySelector('span').style.display = 'none';
+            const centerBadge = holder.querySelector('span');
+            if (centerBadge) centerBadge.style.display = 'none';
+
             document.getElementById('qr-method-label').textContent = cfg.badge;
             document.getElementById('qr-requisite-value').textContent = cfg.requisite;
             document.getElementById('copy-req-label').textContent = 'Копия';
@@ -1071,8 +1063,11 @@
             triggerHaptic('light');
             const fallbackCopy = () => {
                 const ta = document.createElement('textarea');
-                ta.value = val; ta.style.position = 'fixed'; ta.style.opacity = '0';
-                document.body.appendChild(ta); ta.select();
+                ta.value = val;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
                 try { document.execCommand('copy'); } catch (e) {}
                 document.body.removeChild(ta);
             };
@@ -1090,8 +1085,10 @@
         function openCheckoutCustom(item, presetRecipient = '') {
             triggerHaptic('medium');
             selectedItem = item;
+            pendingOrder = null;
+            isSubmitting = false;
+
             const successView = document.getElementById('checkout-success-view');
-            pendingPayload = null; orderSent = false; isSubmitting = false;
             successView.classList.remove('apple-pay-confirmed');
             successView.classList.add('hidden');
             document.getElementById('checkout-form-view').classList.remove('hidden');
@@ -1103,8 +1100,8 @@
             const modalIcon = document.getElementById('modal-item-icon');
             const customImg = item.id ? (customUploadedImages[item.id] || item.imagePath) : null;
             const fallbackSvg = item.iconSvg || catalogItems[0].iconSvg;
-            modalIcon.innerHTML = customImg 
-                ? `<img src="${customImg}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-full h-full object-cover"><div style="display:none;" class="w-full h-full items-center justify-center p-1.5">${fallbackSvg}</div>`
+            modalIcon.innerHTML = customImg
+                ? `<img src="${esc(customImg)}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-full h-full object-cover"><div style="display:none;" class="w-full h-full items-center justify-center p-1.5">${fallbackSvg}</div>`
                 : `<div class="w-full h-full flex items-center justify-center p-1.5">${fallbackSvg}</div>`;
 
             document.getElementById('modal-item-badge').textContent = item.badge;
@@ -1129,12 +1126,17 @@
             if (!tg || !tg.BackButton) return;
             try { show ? tg.BackButton.show() : tg.BackButton.hide(); } catch (e) {}
         }
-        if (tg && tg.BackButton) { try { tg.BackButton.onClick(() => closeCheckout()); } catch (e) {} }
-        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeCheckout(); });
+
+        if (tg && tg.BackButton) {
+            try { tg.BackButton.onClick(() => closeCheckout()); } catch (e) {}
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeCheckout();
+        });
 
         function closeCheckout() {
             syncBackButton(false);
-            flushOrderToBot();
             const modal = document.getElementById('checkout-modal');
             const backdrop = document.getElementById('checkout-backdrop');
             const panel = document.getElementById('checkout-panel');
@@ -1144,7 +1146,8 @@
                 modal.classList.add('hidden');
                 document.getElementById('checkout-success-view').classList.remove('apple-pay-confirmed');
                 isSubmitting = false;
-            }, 320);
+                pendingOrder = null;
+            }, 300);
         }
 
         function fillMyUsername() {
@@ -1168,35 +1171,70 @@
             refreshIcons();
         }
 
-        let isSubmitting = false;
-        let orderSent = false;
-        let pendingPayload = null;
+        function buildDeepLink(orderPayload, cleanUsername) {
+            if (!BOT_USERNAME) return null;
+            const num = String(orderPayload.order_id || '').replace(/^KRK-/, '');
+            const payIdx = Math.max(0, PAYMENT_ORDER.indexOf(orderPayload.payment_method));
+            const startParam = `o-${num}-${orderPayload.item_id}-${cleanUsername}-${payIdx}`;
+            if (startParam.length > 64) return null;
+            return `https://t.me/${BOT_USERNAME}?start=${encodeURIComponent(startParam)}`;
+        }
 
-        function flushOrderToBot() {
-            if (orderSent || !pendingPayload) return;
-            orderSent = true;
-            try { tg.sendData(JSON.stringify(pendingPayload)); } catch (e) { showToast('Не удалось отправить заказ боту'); }
+        function deliverOrderToBot(orderPayload, cleanUsername) {
+            // 1. Клавиатурная WebApp-кнопка: надёжно передаёт JSON напрямую в handle_web_app_order
+            if (launchedFromKeyboard && tg && typeof tg.sendData === 'function') {
+                tg.sendData(JSON.stringify(orderPayload));
+                return true;
+            }
+
+            // 2. Fallback через deep link t.me/bot?start=o-... (работает даже при открытии из Menu Button или ссылки)
+            const deepLink = buildDeepLink(orderPayload, cleanUsername);
+            if (deepLink) {
+                openExternalTelegram(deepLink);
+                return true;
+            }
+
+            // 3. Если запущено из WebApp без BOT_USERNAME и без keyboard sendData
+            if (tg && typeof tg.sendData === 'function') {
+                try {
+                    tg.sendData(JSON.stringify(orderPayload));
+                    return true;
+                } catch (e) {}
+            }
+
+            return false;
+        }
+
+        function completeOrderTransfer() {
+            if (!pendingOrder) {
+                closeCheckout();
+                return;
+            }
+            const cleanUsername = pendingOrder.recipient.replace(/^@+/, '');
+            const ok = deliverOrderToBot(pendingOrder, cleanUsername);
+            if (!ok) {
+                showToast('Откройте магазин через бота в Telegram для отправки заявки');
+            }
         }
 
         function submitOrder() {
             if (isSubmitting) return;
-            if (!insideTelegram) {
-                showToast('Откройте магазин через бота в Telegram, иначе заказ не дойдёт');
-                return;
-            }
-            if (!launchedFromKeyboard) {
-                showToast('Откройте магазин кнопкой «❄️ Открыть Kraken Shop KG» внизу чата с ботом');
-                return;
-            }
             if (!selectedItem) return;
+
             const rawUser = document.getElementById('recipient-input').value.trim().replace(/^@+/, '');
             if (!/^[a-zA-Z0-9_]{5,32}$/.test(rawUser)) {
                 showToast('Введите корректный @username (5–32 символа: латиница, цифры, _)');
                 return;
             }
 
+            if (!insideTelegram && !BOT_USERNAME) {
+                showToast('Откройте магазин через бота в Telegram, чтобы оформить заказ');
+                return;
+            }
+
             isSubmitting = true;
             triggerHaptic('success');
+
             const timestamp = new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
             const orderPayload = {
                 shop: 'Kraken Shop KG',
@@ -1205,12 +1243,13 @@
                 title: selectedItem.title,
                 recipient: '@' + rawUser,
                 payment_method: selectedPayment,
-                status: 'Отправлено в бот',
+                status: 'Ожидает проверки',
                 amount_kgs: selectedItem.priceKgs,
                 price_ton: selectedItem.priceTon,
                 timestamp: timestamp
             };
 
+            pendingOrder = orderPayload;
             ordersHistory.unshift(orderPayload);
             persistOrders();
             updateOrdersUI();
@@ -1227,10 +1266,14 @@
             document.getElementById('receipt-timestamp').textContent = timestamp;
             refreshIcons();
 
-            // sendData закрывает Mini App, поэтому даём анимации отыграть, а закрытие кнопкой отправляет сразу
-            pendingPayload = orderPayload;
-            orderSent = false;
-            setTimeout(flushOrderToBot, 2200);
+            setTimeout(() => {
+                try {
+                    deliverOrderToBot(orderPayload, rawUser);
+                } catch (err) {
+                    isSubmitting = false;
+                    showToast('Ошибка передачи в бот. Нажмите кнопку ниже.');
+                }
+            }, 900);
         }
 
         function repeatOrder(orderId) {
@@ -1286,7 +1329,7 @@
                     </div>
                     <div class="flex flex-col items-end gap-1.5 shrink-0">
                         <p class="font-display text-xs font-black text-white">${Number(o.amount_kgs).toLocaleString('ru-RU')} сом</p>
-                        <button onclick="repeatOrder('${esc(o.order_id)}')" class="px-2.5 py-1 rounded-lg bg-sky-400/15 hover:bg-sky-400/25 border border-sky-300/30 text-[10px] font-bold text-neonCyan transition">
+                        <button type="button" onclick="repeatOrder('${esc(o.order_id)}')" class="px-2.5 py-1 rounded-lg bg-sky-400/15 hover:bg-sky-400/25 border border-sky-300/30 text-[10px] font-bold text-neonCyan transition">
                             Повторить
                         </button>
                     </div>
@@ -1300,13 +1343,15 @@
             document.getElementById('toast-text').textContent = msg;
             box.classList.remove('opacity-0');
             clearTimeout(toastTimeout);
-            toastTimeout = setTimeout(() => box.classList.add('opacity-0'), 2600);
+            toastTimeout = setTimeout(() => box.classList.add('opacity-0'), 2800);
         }
 
         window.onload = function () {
-            document.getElementById('tg-user-greeting').textContent = `Привет, ${currentUser.first_name}${currentUser.hasUsername ? ' (@' + currentUser.username + ')' : ''}`;
+            document.getElementById('tg-user-greeting').textContent =
+                `Привет, ${currentUser.first_name}${currentUser.hasUsername ? ' (@' + currentUser.username + ')' : ''}`;
             document.getElementById('profile-name').textContent = currentUser.first_name;
-            document.getElementById('profile-username').textContent = currentUser.hasUsername ? '@' + currentUser.username : 'без @username';
+            document.getElementById('profile-username').textContent =
+                currentUser.hasUsername ? '@' + currentUser.username : 'без @username';
 
             applyAdminPrivileges();
             if (SUPPORT_LINK) document.getElementById('support-btn').classList.remove('hidden');
