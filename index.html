@@ -251,7 +251,6 @@
                 <button id="snow-toggle-btn" onclick="toggleSnowMode()" title="Режим снегопада" class="w-8 h-8 rounded-xl bg-abyss/80 border border-sky-300/25 flex items-center justify-center hover:border-neonCyan transition">
                     <i data-lucide="snowflake" class="w-3.5 h-3.5 text-iceBlue"></i>
                 </button>
-                <!-- Кнопка фото видна ТОЛЬКО АДМИНУ (изначально hidden) -->
                 <button id="admin-header-photo-btn" onclick="openPhotoManager()" title="Папка фото для витрины" class="hidden w-8 h-8 rounded-xl bg-amber-500/20 border border-amber-400/50 flex items-center justify-center hover:border-amber-300 transition">
                     <i data-lucide="image-plus" class="w-3.5 h-3.5 text-amber-300"></i>
                 </button>
@@ -353,7 +352,6 @@
             </div>
 
             <div class="glass-panel rounded-2xl p-3.5 space-y-2">
-                <!-- Кнопка в профиле видна ТОЛЬКО АДМИНУ (изначально hidden) -->
                 <button id="admin-profile-photo-btn" onclick="openPhotoManager()" class="hidden w-full py-2.5 px-3 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 flex items-center justify-between text-xs font-bold text-amber-300 transition">
                     <span class="flex items-center gap-2">
                         <i data-lucide="shield" class="w-4 h-4 text-amber-400"></i>
@@ -584,14 +582,12 @@
 
     <!-- JAVASCRIPT APPLICATION LOGIC -->
     <script>
-        // Список ID администраторов (Ваш Telegram ID)
         const ADMIN_IDS = [7767734815];
 
         function refreshIcons() {
             if (window.lucide) window.lucide.createIcons();
         }
 
-        // --- Telegram WebApp & Проверка Админа ---
         const tg = window.Telegram ? window.Telegram.WebApp : null;
         let currentUser = {
             id: null,
@@ -629,11 +625,9 @@
             }
 
             if (isAdmin) {
-                // Показываем кнопки фото ТОЛЬКО админу
                 document.getElementById('admin-header-photo-btn').classList.remove('hidden');
                 document.getElementById('admin-profile-photo-btn').classList.remove('hidden');
 
-                // Меняем статус в профиле на Администратор
                 statusBadge.textContent = '👑 Администратор';
                 statusBadge.className = 'font-display text-xs font-black text-amber-400 mt-1';
                 statusBox.className = 'bg-amber-500/10 rounded-2xl p-3 border border-amber-400/40';
@@ -922,7 +916,6 @@
             });
         }
 
-        // --- Photo Folder Manager (ТОЛЬКО АДМИН) ---
         function openPhotoManager() {
             if (!isAdmin) return;
             triggerHaptic('light');
@@ -986,9 +979,26 @@
             'CryptoBot': { badge: 'CryptoBot · TON/USDT', requisite: '@KrakenShopKG_PayBot', seed: 73 }
         };
 
+        const ORDERS_STORAGE_KEY = `kraken_shop_kg_orders_${currentUser.id || 'guest'}`;
         let selectedItem = null;
         let selectedPayment = 'MBank QR';
-        let ordersHistory = [];
+        let ordersHistory = loadSavedOrders();
+
+        function loadSavedOrders() {
+            try {
+                const raw = localStorage.getItem(ORDERS_STORAGE_KEY);
+                const parsed = raw ? JSON.parse(raw) : [];
+                return Array.isArray(parsed) ? parsed : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function persistOrders() {
+            try {
+                localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(ordersHistory));
+            } catch (e) {}
+        }
 
         function renderQrMatrix(method, amountKgs) {
             const svg = document.getElementById('qr-matrix-svg');
@@ -1021,18 +1031,22 @@
             showToast(`Скопировано: ${val}`);
         }
 
-        function openCheckout(itemId) {
+        function openCheckout(itemId, presetRecipient = '') {
             const item = catalogItems.find(i => i.id === itemId);
-            if (item) openCheckoutCustom(item);
+            if (item) openCheckoutCustom(item, presetRecipient);
         }
 
-        function openCheckoutCustom(item) {
+        function openCheckoutCustom(item, presetRecipient = '') {
             triggerHaptic('medium');
             selectedItem = item;
             const successView = document.getElementById('checkout-success-view');
             successView.classList.remove('apple-pay-confirmed');
             successView.classList.add('hidden');
             document.getElementById('checkout-form-view').classList.remove('hidden');
+
+            if (presetRecipient) {
+                document.getElementById('recipient-input').value = presetRecipient.replace(/^@/, '');
+            }
 
             const modalIcon = document.getElementById('modal-item-icon');
             const customImg = item.id ? (customUploadedImages[item.id] || item.imagePath) : null;
@@ -1088,9 +1102,9 @@
         }
 
         function submitOrder() {
-            const rawUser = document.getElementById('recipient-input').value.trim().replace(/^@/, '');
-            if (!rawUser) {
-                showToast('Введите @username получателя!');
+            const rawUser = document.getElementById('recipient-input').value.trim().replace(/^@+/, '');
+            if (!/^[a-zA-Z0-9_]{3,32}$/.test(rawUser)) {
+                showToast('Введите корректный @username (латиница, цифры, _)');
                 return;
             }
 
@@ -1103,12 +1117,14 @@
                 title: selectedItem.title,
                 recipient: '@' + rawUser,
                 payment_method: selectedPayment,
-                status: 'Оплачено',
+                status: 'Отправлено в бот',
                 amount_kgs: selectedItem.priceKgs,
+                price_ton: selectedItem.priceTon,
                 timestamp: timestamp
             };
 
             ordersHistory.unshift(orderPayload);
+            persistOrders();
             updateOrdersUI();
 
             document.getElementById('checkout-form-view').classList.add('hidden');
@@ -1123,8 +1139,28 @@
             document.getElementById('receipt-timestamp').textContent = timestamp;
             refreshIcons();
 
-            if (tg && tg.initData) {
+            if (tg && typeof tg.sendData === 'function') {
                 try { tg.sendData(JSON.stringify(orderPayload)); } catch (e) {}
+            }
+        }
+
+        function repeatOrder(orderId) {
+            const found = ordersHistory.find(o => o.order_id === orderId);
+            if (!found) return;
+            const catalogMatch = catalogItems.find(i => i.id === found.item_id);
+            if (catalogMatch) {
+                openCheckoutCustom(catalogMatch, found.recipient);
+            } else {
+                openCheckoutCustom({
+                    id: found.item_id,
+                    category: 'stars',
+                    badge: 'Повтор заказа',
+                    title: found.title,
+                    subtitle: 'Повторное оформление',
+                    priceKgs: found.amount_kgs,
+                    priceTon: found.price_ton || ((found.amount_kgs / TON_RATE_KGS).toFixed(2) + ' TON'),
+                    iconSvg: catalogItems[1].iconSvg
+                }, found.recipient);
             }
         }
 
@@ -1153,13 +1189,18 @@
             }
 
             list.innerHTML = ordersHistory.map(o => `
-                <div class="glass-panel rounded-2xl p-3.5 flex items-center justify-between border border-sky-300/20">
-                    <div>
-                        <span class="text-[10px] font-mono text-iceBlue">${o.order_id}</span>
-                        <h4 class="font-display text-xs font-extrabold text-white mt-1">${o.title}</h4>
-                        <p class="text-[11px] text-slate-400 mt-0.5">Для ${o.recipient} · ${o.payment_method}</p>
+                <div class="glass-panel rounded-2xl p-3.5 flex items-center justify-between gap-2 border border-sky-300/20">
+                    <div class="min-w-0">
+                        <span class="text-[10px] font-mono text-iceBlue">${o.order_id} · ${o.status || 'Оформлен'}</span>
+                        <h4 class="font-display text-xs font-extrabold text-white mt-1 truncate">${o.title}</h4>
+                        <p class="text-[11px] text-slate-400 mt-0.5 truncate">Для ${o.recipient} · ${o.payment_method}</p>
                     </div>
-                    <p class="font-display text-xs font-black text-white">${o.amount_kgs.toLocaleString('ru-RU')} сом</p>
+                    <div class="flex flex-col items-end gap-1.5 shrink-0">
+                        <p class="font-display text-xs font-black text-white">${Number(o.amount_kgs).toLocaleString('ru-RU')} сом</p>
+                        <button onclick="repeatOrder('${o.order_id}')" class="px-2.5 py-1 rounded-lg bg-sky-400/15 hover:bg-sky-400/25 border border-sky-300/30 text-[10px] font-bold text-neonCyan transition">
+                            Повторить
+                        </button>
+                    </div>
                 </div>
             `).join('');
         }
