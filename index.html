@@ -13,7 +13,7 @@
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://unpkg.com/lucide@0.469.0"></script>
     <!-- Google Fonts: Unbounded + Rubik -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -69,7 +69,9 @@
             -webkit-tap-highlight-color: transparent;
             overflow-x: hidden;
             user-select: none;
+            -webkit-user-select: none;
         }
+        input, textarea { user-select: text; -webkit-user-select: text; }
 
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
@@ -359,6 +361,18 @@
                     </span>
                     <i data-lucide="chevron-right" class="w-4 h-4 text-amber-300"></i>
                 </button>
+                <button id="support-btn" onclick="openSupport()" class="hidden w-full py-2.5 px-3 rounded-xl bg-abyss/80 hover:bg-abyss border border-sky-300/20 flex items-center justify-between text-xs font-semibold text-white transition">
+                    <span class="flex items-center gap-2"><i data-lucide="message-circle" class="w-4 h-4 text-iceBlue"></i>Поддержка</span>
+                    <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+                </button>
+                <button id="ref-btn" onclick="shareReferral()" class="hidden w-full py-2.5 px-3 rounded-xl bg-abyss/80 hover:bg-abyss border border-sky-300/20 flex items-center justify-between text-xs font-semibold text-white transition">
+                    <span class="flex items-center gap-2"><i data-lucide="users" class="w-4 h-4 text-iceBlue"></i>Пригласить друга</span>
+                    <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+                </button>
+                <button onclick="closeToChat()" class="w-full py-2.5 px-3 rounded-xl bg-abyss/80 hover:bg-abyss border border-sky-300/20 flex items-center justify-between text-xs font-semibold text-white transition">
+                    <span class="flex items-center gap-2"><i data-lucide="receipt" class="w-4 h-4 text-iceBlue"></i>Отправить чек / статус в чате</span>
+                    <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+                </button>
                 <button onclick="replaySplash()" class="w-full py-2.5 px-3 rounded-xl bg-abyss/80 hover:bg-abyss border border-sky-300/20 flex items-center justify-between text-xs font-semibold text-white transition">
                     <span class="flex items-center gap-2">
                         <i data-lucide="rotate-ccw" class="w-4 h-4 text-iceBlue"></i>
@@ -470,7 +484,7 @@
                                 <span class="text-[10px] text-emerald-400 font-semibold">Активен</span>
                             </div>
                             <p class="text-[11px] text-slate-400 leading-snug">
-                                Наведите камеру банка или скопируйте реквизиты для перевода:
+                                Отсканируйте QR или скопируйте реквизиты и укажите точную сумму:
                             </p>
                             <div class="flex items-center justify-between gap-2 bg-card/90 border border-white/10 rounded-xl px-2.5 py-1.5">
                                 <span id="qr-requisite-value" class="text-[11px] font-mono text-white truncate">+996 555 808 900</span>
@@ -557,7 +571,7 @@
                         <span>Админ-панель: Фото витрины</span>
                     </h3>
                     <p class="text-[11px] text-slate-300 mt-1">
-                        Папка на сервере: <code class="px-1.5 py-0.5 bg-abyss rounded text-neonCyan font-mono">images/</code>
+                        Предпросмотр только у вас. Чтобы фото видели все — положите файл в папку <code class="px-1.5 py-0.5 bg-abyss rounded text-neonCyan font-mono">images/</code> репозитория (или отправьте боту фото с подписью-ID товара)
                     </p>
                 </div>
                 <button onclick="closePhotoManager()" class="p-2 rounded-xl bg-white/5 text-slate-400 hover:text-white flex items-center justify-center">
@@ -584,6 +598,10 @@
     <script>
         const ADMIN_IDS = [7767734815];
 
+        function esc(v) {
+            return String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+        }
+
         function refreshIcons() {
             if (window.lucide) window.lucide.createIcons();
         }
@@ -592,7 +610,8 @@
         let currentUser = {
             id: null,
             username: 'kraken_buyer',
-            first_name: 'Гость'
+            first_name: 'Гость',
+            hasUsername: false
         };
 
         if (tg) {
@@ -604,12 +623,15 @@
             if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
                 currentUser = {
                     id: tg.initDataUnsafe.user.id,
-                    username: tg.initDataUnsafe.user.username || 'user_' + tg.initDataUnsafe.user.id,
+                    username: tg.initDataUnsafe.user.username || '',
+                    hasUsername: Boolean(tg.initDataUnsafe.user.username),
                     first_name: tg.initDataUnsafe.user.first_name || 'Покупатель'
                 };
             }
         }
 
+        const launchedFromKeyboard = Boolean(tg && tg.initData && !(tg.initDataUnsafe && tg.initDataUnsafe.query_id));
+        const insideTelegram = Boolean(tg && tg.initData);
         const isAdmin = currentUser.id !== null && ADMIN_IDS.includes(Number(currentUser.id));
 
         function applyAdminPrivileges() {
@@ -746,7 +768,10 @@
             } catch (e) {}
         }
 
-        const STARS_RATE_KGS = 1.85;
+        const STARS_RATE_CENTS = 185; // 1.85 сом за Star (целые числа, как на сервере)
+        const starsPrice = (n) => Math.ceil((n * STARS_RATE_CENTS) / 100);
+        const SUPPORT_LINK = ''; // например 'https://t.me/your_support' — кнопка появится в профиле
+        const BOT_USERNAME = ''; // например 'KrakenShopKG_bot' — появится реф. ссылка
         const TON_RATE_KGS = 478;
 
         const catalogItems = [
@@ -754,9 +779,9 @@
             { id: 'stars_500', category: 'stars', imagePath: 'images/stars_500.png', badge: 'Stars · Выгодно', title: '500 Telegram Stars', subtitle: 'Для подарков и ботов', priceKgs: 910, priceTon: '1.90 TON', accent: 'from-sky-400/25 to-yellow-500/10 border-sky-300/40', iconSvg: `<svg class="w-14 h-14" viewBox="0 0 64 64" fill="none"><path d="M32 6L39.8 21.8L57.2 24.3L44.6 36.6L47.6 54L32 45.8L16.4 54L19.4 36.6L6.8 24.3L24.2 21.8L32 6Z" fill="#FDE047" stroke="#FFFFFF" stroke-width="2"/></svg>` },
             { id: 'stars_1000', category: 'stars', imagePath: 'images/stars_1000.png', badge: 'Stars · Pro', title: '1 000 Telegram Stars', subtitle: 'Бонус +2% к скорости', priceKgs: 1790, priceTon: '3.75 TON', accent: 'from-cyan-400/25 to-amber-500/15 border-sky-300/40', iconSvg: `<svg class="w-14 h-14" viewBox="0 0 64 64" fill="none"><path d="M32 4L40.5 21L59 23.7L45.5 36.8L48.7 55.3L32 46.5L15.3 55.3L18.5 36.8L5 23.7L23.5 21L32 4Z" fill="#F59E0B" stroke="#E0F2FE" stroke-width="2"/></svg>` },
             { id: 'stars_2500', category: 'stars', imagePath: 'images/stars_2500.png', badge: 'Stars · VIP', title: '2 500 Telegram Stars', subtitle: 'Максимальный пакет', priceKgs: 4400, priceTon: '9.20 TON', accent: 'from-sky-300/30 to-purple-500/15 border-iceBlue/50', iconSvg: `<svg class="w-14 h-14" viewBox="0 0 64 64" fill="none"><path d="M32 4L40.5 21L59 23.7L45.5 36.8L48.7 55.3L32 46.5L15.3 55.3L18.5 36.8L5 23.7L23.5 21L32 4Z" fill="#38BDF8" stroke="#FFFFFF" stroke-width="2.2"/></svg>` },
-            { id: 'prem_3m', category: 'premium', imagePath: 'images/premium_3m.png', badge: 'Premium · 3 мес.', title: 'Telegram Premium 3 мес.', subtitle: 'Подарком по @username', priceKgs: 1150, priceTon: '2.40 TON', accent: 'from-indigo-500/25 to-sky-400/15 border-sky-300/40', iconSvg: `<svg class="w-14 h-14" viewBox="0 0 64 64" fill="none"><polygon points="32,6 56,24 46,56 18,56 8,24" fill="#8B5CF6" stroke="#E0F2FE" stroke-width="2"/></svg>` },
-            { id: 'prem_6m', category: 'premium', imagePath: 'images/premium_6m.png', badge: 'Premium · 6 мес.', title: 'Telegram Premium 6 мес.', subtitle: 'Зимняя скидка 15%', priceKgs: 1650, priceTon: '3.45 TON', accent: 'from-fuchsia-500/25 to-sky-500/15 border-sky-300/40', iconSvg: `<svg class="w-14 h-14" viewBox="0 0 64 64" fill="none"><polygon points="32,6 56,24 46,56 18,56 8,24" fill="#D946EF" stroke="#FFFFFF" stroke-width="2"/></svg>` },
-            { id: 'prem_12m', category: 'premium', imagePath: 'images/premium_12m.png', badge: 'Premium · 1 год', title: 'Telegram Premium 12 мес.', subtitle: 'Лучшая цена в КР', priceKgs: 2890, priceTon: '6.05 TON', accent: 'from-sky-400/30 to-purple-600/20 border-iceBlue/50', iconSvg: `<svg class="w-14 h-14" viewBox="0 0 64 64" fill="none"><polygon points="32,4 58,24 48,58 16,58 6,24" fill="#A5F3FC" stroke="#FFFFFF" stroke-width="2"/></svg>` },
+            { id: 'prem_3m', category: 'premium', imagePath: 'images/prem_3m.png', badge: 'Premium · 3 мес.', title: 'Telegram Premium 3 мес.', subtitle: 'Подарком по @username', priceKgs: 1150, priceTon: '2.40 TON', accent: 'from-indigo-500/25 to-sky-400/15 border-sky-300/40', iconSvg: `<svg class="w-14 h-14" viewBox="0 0 64 64" fill="none"><polygon points="32,6 56,24 46,56 18,56 8,24" fill="#8B5CF6" stroke="#E0F2FE" stroke-width="2"/></svg>` },
+            { id: 'prem_6m', category: 'premium', imagePath: 'images/prem_6m.png', badge: 'Premium · 6 мес.', title: 'Telegram Premium 6 мес.', subtitle: 'Зимняя скидка 15%', priceKgs: 1650, priceTon: '3.45 TON', accent: 'from-fuchsia-500/25 to-sky-500/15 border-sky-300/40', iconSvg: `<svg class="w-14 h-14" viewBox="0 0 64 64" fill="none"><polygon points="32,6 56,24 46,56 18,56 8,24" fill="#D946EF" stroke="#FFFFFF" stroke-width="2"/></svg>` },
+            { id: 'prem_12m', category: 'premium', imagePath: 'images/prem_12m.png', badge: 'Premium · 1 год', title: 'Telegram Premium 12 мес.', subtitle: 'Лучшая цена в КР', priceKgs: 2890, priceTon: '6.05 TON', accent: 'from-sky-400/30 to-purple-600/20 border-iceBlue/50', iconSvg: `<svg class="w-14 h-14" viewBox="0 0 64 64" fill="none"><polygon points="32,4 58,24 48,58 16,58 6,24" fill="#A5F3FC" stroke="#FFFFFF" stroke-width="2"/></svg>` },
             { id: 'nft_pepe', category: 'nft', imagePath: 'images/nft_pepe.png', badge: 'NFT · Legendary', title: 'Plush Pepe (NFT)', subtitle: 'Улучшенный подарок TON', priceKgs: 14500, priceTon: '30.2 TON', accent: 'from-emerald-500/25 to-sky-400/15 border-sky-300/40', iconSvg: `<svg class="w-14 h-14" viewBox="0 0 64 64" fill="none"><rect x="10" y="14" width="44" height="38" rx="14" fill="#10B981" stroke="#E0F2FE" stroke-width="2"/></svg>` },
             { id: 'nft_cap', category: 'nft', imagePath: 'images/nft_cap.png', badge: 'NFT · Mythic', title: "Durov's Cap (NFT)", subtitle: 'Редкий коллекционный скин', priceKgs: 9800, priceTon: '20.4 TON', accent: 'from-sky-400/30 to-indigo-500/15 border-iceBlue/45', iconSvg: `<svg class="w-14 h-14" viewBox="0 0 64 64" fill="none"><path d="M14 36C14 23 22 16 32 16C42 16 50 23 50 36H14Z" fill="#0EA5E9" stroke="#FFFFFF" stroke-width="2"/></svg>` },
             { id: 'nft_shard', category: 'nft', imagePath: 'images/nft_shard.png', badge: 'NFT · Epic', title: 'Astral Shard (NFT)', subtitle: 'Передача на кошелёк / TG', priceKgs: 4200, priceTon: '8.75 TON', accent: 'from-violet-500/25 to-sky-400/15 border-sky-300/40', iconSvg: `<svg class="w-14 h-14" viewBox="0 0 64 64" fill="none"><polygon points="32,6 48,30 32,58 16,30" fill="#A855F7" stroke="#FFFFFF" stroke-width="2"/></svg>` }
@@ -795,6 +820,21 @@
                 app.classList.remove('opacity-0');
                 setTimeout(() => splash.classList.add('hidden'), 400);
             }, 1300);
+        }
+
+        function openSupport() {
+            triggerHaptic('light');
+            if (tg && tg.openTelegramLink) tg.openTelegramLink(SUPPORT_LINK); else window.open(SUPPORT_LINK, '_blank');
+        }
+        function shareReferral() {
+            triggerHaptic('light');
+            const link = `https://t.me/${BOT_USERNAME}?start=ref_${currentUser.id || ''}`;
+            const url = `https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent('Kraken Shop KG — Stars, Premium и NFT по курсу КР')}`;
+            if (tg && tg.openTelegramLink) tg.openTelegramLink(url); else window.open(url, '_blank');
+        }
+        function closeToChat() {
+            triggerHaptic('light');
+            if (tg && tg.close) tg.close(); else showToast('Откройте чат с ботом в Telegram');
         }
 
         function replaySplash() {
@@ -895,7 +935,7 @@
             const input = document.getElementById('custom-stars-input');
             const label = document.getElementById('custom-stars-price-label');
             const count = Math.max(0, parseInt(input.value, 10) || 0);
-            const kgs = Math.ceil(count * STARS_RATE_KGS);
+            const kgs = starsPrice(count);
             label.textContent = `${kgs.toLocaleString('ru-RU')} сом`;
         }
 
@@ -906,7 +946,7 @@
                 showToast('Введите от 50 до 25 000 Stars');
                 return;
             }
-            const kgs = Math.ceil(count * STARS_RATE_KGS);
+            const kgs = starsPrice(count);
             const ton = (kgs / TON_RATE_KGS).toFixed(2) + ' TON';
 
             openCheckoutCustom({
@@ -973,10 +1013,10 @@
         }
 
         const PAYMENT_DETAILS_CONFIG = {
-            'MBank QR': { badge: 'MBank QR', requisite: '+996 555 808 900', seed: 17 },
-            'О!Деньги QR': { badge: 'О!Деньги QR', requisite: '+996 705 808 901', seed: 31 },
-            'Элсом QR': { badge: 'Элсом QR', requisite: '+996 999 808 902', seed: 47 },
-            'CryptoBot': { badge: 'CryptoBot · TON/USDT', requisite: '@KrakenShopKG_PayBot', seed: 73 }
+            'MBank QR': { badge: 'MBank QR', requisite: '+996 555 808 900', seed: 17, qrImage: 'qr/mbank.png' },
+            'О!Деньги QR': { badge: 'О!Деньги QR', requisite: '+996 705 808 901', seed: 31, qrImage: 'qr/odengi.png' },
+            'Элсом QR': { badge: 'Элсом QR', requisite: '+996 999 808 902', seed: 47, qrImage: 'qr/elsom.png' },
+            'CryptoBot': { badge: 'CryptoBot · TON/USDT', requisite: '@KrakenShopKG_PayBot', seed: 73, qrImage: 'qr/cryptobot.png' }
         };
 
         const ORDERS_STORAGE_KEY = `kraken_shop_kg_orders_${currentUser.id || 'guest'}`;
@@ -1000,23 +1040,26 @@
             } catch (e) {}
         }
 
-        function renderQrMatrix(method, amountKgs) {
-            const svg = document.getElementById('qr-matrix-svg');
-            if (!svg) return;
+        function renderQrMatrix(method) {
+            const box = document.getElementById('qr-matrix-svg');
+            if (!box) return;
             const cfg = PAYMENT_DETAILS_CONFIG[method] || PAYMENT_DETAILS_CONFIG['MBank QR'];
-            const size = 21;
-            let hash = (cfg.seed * 131 + (amountKgs || 100) * 17) >>> 0;
-            const isFinder = (r, c) => (r < 7 && c < 7) || (r < 7 && c >= size - 7) || (r >= size - 7 && c < 7);
-            const drawFinder = (ox, oy) => `<rect x="${ox}" y="${oy}" width="7" height="7" fill="#060b19"/><rect x="${ox + 1}" y="${oy + 1}" width="5" height="5" fill="#ffffff"/><rect x="${ox + 2}" y="${oy + 2}" width="3" height="3" fill="#060b19"/>`;
-            let modules = drawFinder(0, 0) + drawFinder(size - 7, 0) + drawFinder(0, size - 7);
-            for (let r = 0; r < size; r++) {
-                for (let c = 0; c < size; c++) {
-                    if (isFinder(r, c) || (r >= 8 && r <= 12 && c >= 8 && c <= 12)) continue;
-                    hash = (Math.imul(hash, 1664525) + 1013904223) >>> 0;
-                    if ((hash >>> 29) % 2 === 0) modules += `<rect x="${c}" y="${r}" width="1" height="1" fill="#060b19"/>`;
-                }
+            // Настоящий QR: положите файл (qr/mbank.png и т.д.) рядом с index.html. Нет файла — покажем плитку-заглушку.
+            const holder = box.parentElement;
+            let img = holder.querySelector('img.real-qr');
+            if (!img) {
+                img = document.createElement('img');
+                img.className = 'real-qr w-full h-full object-contain';
+                holder.insertBefore(img, box);
             }
-            svg.innerHTML = modules;
+            box.style.display = 'block';
+            img.style.display = 'none';
+            box.setAttribute('viewBox', '0 0 24 24');
+            box.innerHTML = '<rect x="3" y="2" width="18" height="20" rx="3" fill="none" stroke="#060b19" stroke-width="1.6"/><circle cx="12" cy="18" r="1.2" fill="#060b19"/><text x="12" y="12" text-anchor="middle" font-size="4" font-weight="700" fill="#060b19">QR</text>';
+            img.onload = () => { img.style.display = 'block'; box.style.display = 'none'; };
+            img.onerror = () => { img.style.display = 'none'; box.style.display = 'block'; };
+            img.src = cfg.qrImage;
+            holder.querySelector('span').style.display = 'none';
             document.getElementById('qr-method-label').textContent = cfg.badge;
             document.getElementById('qr-requisite-value').textContent = cfg.requisite;
             document.getElementById('copy-req-label').textContent = 'Копия';
@@ -1026,7 +1069,15 @@
             const val = document.getElementById('qr-requisite-value').textContent.trim();
             if (!val) return;
             triggerHaptic('light');
-            if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(val).catch(() => {});
+            const fallbackCopy = () => {
+                const ta = document.createElement('textarea');
+                ta.value = val; ta.style.position = 'fixed'; ta.style.opacity = '0';
+                document.body.appendChild(ta); ta.select();
+                try { document.execCommand('copy'); } catch (e) {}
+                document.body.removeChild(ta);
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(val).catch(fallbackCopy);
+            else fallbackCopy();
             document.getElementById('copy-req-label').textContent = 'Скопировано';
             showToast(`Скопировано: ${val}`);
         }
@@ -1040,6 +1091,7 @@
             triggerHaptic('medium');
             selectedItem = item;
             const successView = document.getElementById('checkout-success-view');
+            pendingPayload = null; orderSent = false; isSubmitting = false;
             successView.classList.remove('apple-pay-confirmed');
             successView.classList.add('hidden');
             document.getElementById('checkout-form-view').classList.remove('hidden');
@@ -1059,12 +1111,13 @@
             document.getElementById('modal-item-title').textContent = item.title;
             document.getElementById('modal-price-kgs').textContent = `${item.priceKgs.toLocaleString('ru-RU')} сом`;
             document.getElementById('modal-price-ton').textContent = `≈ ${item.priceTon}`;
-            renderQrMatrix(selectedPayment, item.priceKgs);
+            renderQrMatrix(selectedPayment);
 
             const modal = document.getElementById('checkout-modal');
             const backdrop = document.getElementById('checkout-backdrop');
             const panel = document.getElementById('checkout-panel');
             modal.classList.remove('hidden');
+            syncBackButton(true);
             refreshIcons();
             requestAnimationFrame(() => {
                 backdrop.classList.remove('opacity-0');
@@ -1072,7 +1125,16 @@
             });
         }
 
+        function syncBackButton(show) {
+            if (!tg || !tg.BackButton) return;
+            try { show ? tg.BackButton.show() : tg.BackButton.hide(); } catch (e) {}
+        }
+        if (tg && tg.BackButton) { try { tg.BackButton.onClick(() => closeCheckout()); } catch (e) {} }
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeCheckout(); });
+
         function closeCheckout() {
+            syncBackButton(false);
+            flushOrderToBot();
             const modal = document.getElementById('checkout-modal');
             const backdrop = document.getElementById('checkout-backdrop');
             const panel = document.getElementById('checkout-panel');
@@ -1081,11 +1143,16 @@
             setTimeout(() => {
                 modal.classList.add('hidden');
                 document.getElementById('checkout-success-view').classList.remove('apple-pay-confirmed');
+                isSubmitting = false;
             }, 320);
         }
 
         function fillMyUsername() {
             triggerHaptic('light');
+            if (!currentUser.hasUsername) {
+                showToast('У вас нет @username в Telegram — впишите его вручную');
+                return;
+            }
             document.getElementById('recipient-input').value = currentUser.username;
         }
 
@@ -1097,17 +1164,38 @@
                     ? 'pay-btn active p-3 rounded-xl bg-sky-400/20 border border-neonCyan text-left transition'
                     : 'pay-btn p-3 rounded-xl bg-abyss border border-white/10 text-left transition';
             });
-            renderQrMatrix(method, selectedItem ? selectedItem.priceKgs : 185);
+            renderQrMatrix(method);
             refreshIcons();
         }
 
+        let isSubmitting = false;
+        let orderSent = false;
+        let pendingPayload = null;
+
+        function flushOrderToBot() {
+            if (orderSent || !pendingPayload) return;
+            orderSent = true;
+            try { tg.sendData(JSON.stringify(pendingPayload)); } catch (e) { showToast('Не удалось отправить заказ боту'); }
+        }
+
         function submitOrder() {
+            if (isSubmitting) return;
+            if (!insideTelegram) {
+                showToast('Откройте магазин через бота в Telegram, иначе заказ не дойдёт');
+                return;
+            }
+            if (!launchedFromKeyboard) {
+                showToast('Откройте магазин кнопкой «❄️ Открыть Kraken Shop KG» внизу чата с ботом');
+                return;
+            }
+            if (!selectedItem) return;
             const rawUser = document.getElementById('recipient-input').value.trim().replace(/^@+/, '');
-            if (!/^[a-zA-Z0-9_]{3,32}$/.test(rawUser)) {
-                showToast('Введите корректный @username (латиница, цифры, _)');
+            if (!/^[a-zA-Z0-9_]{5,32}$/.test(rawUser)) {
+                showToast('Введите корректный @username (5–32 символа: латиница, цифры, _)');
                 return;
             }
 
+            isSubmitting = true;
             triggerHaptic('success');
             const timestamp = new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
             const orderPayload = {
@@ -1139,9 +1227,10 @@
             document.getElementById('receipt-timestamp').textContent = timestamp;
             refreshIcons();
 
-            if (tg && typeof tg.sendData === 'function') {
-                try { tg.sendData(JSON.stringify(orderPayload)); } catch (e) {}
-            }
+            // sendData закрывает Mini App, поэтому даём анимации отыграть, а закрытие кнопкой отправляет сразу
+            pendingPayload = orderPayload;
+            orderSent = false;
+            setTimeout(flushOrderToBot, 2200);
         }
 
         function repeatOrder(orderId) {
@@ -1191,13 +1280,13 @@
             list.innerHTML = ordersHistory.map(o => `
                 <div class="glass-panel rounded-2xl p-3.5 flex items-center justify-between gap-2 border border-sky-300/20">
                     <div class="min-w-0">
-                        <span class="text-[10px] font-mono text-iceBlue">${o.order_id} · ${o.status || 'Оформлен'}</span>
-                        <h4 class="font-display text-xs font-extrabold text-white mt-1 truncate">${o.title}</h4>
-                        <p class="text-[11px] text-slate-400 mt-0.5 truncate">Для ${o.recipient} · ${o.payment_method}</p>
+                        <span class="text-[10px] font-mono text-iceBlue">${esc(o.order_id)} · ${esc(o.status || 'Оформлен')}</span>
+                        <h4 class="font-display text-xs font-extrabold text-white mt-1 truncate">${esc(o.title)}</h4>
+                        <p class="text-[11px] text-slate-400 mt-0.5 truncate">Для ${esc(o.recipient)} · ${esc(o.payment_method)}</p>
                     </div>
                     <div class="flex flex-col items-end gap-1.5 shrink-0">
                         <p class="font-display text-xs font-black text-white">${Number(o.amount_kgs).toLocaleString('ru-RU')} сом</p>
-                        <button onclick="repeatOrder('${o.order_id}')" class="px-2.5 py-1 rounded-lg bg-sky-400/15 hover:bg-sky-400/25 border border-sky-300/30 text-[10px] font-bold text-neonCyan transition">
+                        <button onclick="repeatOrder('${esc(o.order_id)}')" class="px-2.5 py-1 rounded-lg bg-sky-400/15 hover:bg-sky-400/25 border border-sky-300/30 text-[10px] font-bold text-neonCyan transition">
                             Повторить
                         </button>
                     </div>
@@ -1215,11 +1304,13 @@
         }
 
         window.onload = function () {
-            document.getElementById('tg-user-greeting').textContent = `Привет, ${currentUser.first_name} (@${currentUser.username})`;
+            document.getElementById('tg-user-greeting').textContent = `Привет, ${currentUser.first_name}${currentUser.hasUsername ? ' (@' + currentUser.username + ')' : ''}`;
             document.getElementById('profile-name').textContent = currentUser.first_name;
-            document.getElementById('profile-username').textContent = '@' + currentUser.username;
+            document.getElementById('profile-username').textContent = currentUser.hasUsername ? '@' + currentUser.username : 'без @username';
 
             applyAdminPrivileges();
+            if (SUPPORT_LINK) document.getElementById('support-btn').classList.remove('hidden');
+            if (BOT_USERNAME && currentUser.id) document.getElementById('ref-btn').classList.remove('hidden');
             refreshIcons();
             initSnowfall();
             renderProducts();
