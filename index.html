@@ -6,7 +6,7 @@
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
-    <title>Kraken Shop KG </title>
+    <title>Kraken Shop KG — Telegram Mini App</title>
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@0.469.0"></script>
@@ -266,7 +266,7 @@
                             Stars, Premium и NFT по курсу КР
                         </h2>
                         <p class="text-[11px] text-slate-300">
-                            Оплата через MBank, О!Деньги, Элсом и CryptoBot без скрытых комиссий.
+                            Оплата через О!Деньги по QR и номеру без лишних комиссий.
                         </p>
                     </div>
                     <div class="w-16 h-16 shrink-0 rounded-2xl bg-sky-400/20 border border-iceBlue/30 flex items-center justify-center animate-float">
@@ -476,45 +476,22 @@
                     <p id="promo-status-msg" class="hidden text-[11px] font-semibold"></p>
                 </div>
 
-                <div class="space-y-2">
-                    <label class="text-xs font-semibold text-slate-300">Способ оплаты (QR / Крипта)</label>
-                    <div class="grid grid-cols-2 gap-2" id="payment-methods">
-                        <button type="button" onclick="selectPayment('MBank QR')" data-pay="MBank QR" class="pay-btn active p-3 rounded-xl bg-sky-400/20 border border-neonCyan text-left transition">
-                            <p class="font-display text-xs font-extrabold text-white">MBank QR</p>
-                            <p class="text-[10px] text-iceBlue">Без комиссии · КР</p>
-                        </button>
-                        <button type="button" onclick="selectPayment('О!Деньги QR')" data-pay="О!Деньги QR" class="pay-btn p-3 rounded-xl bg-abyss border border-white/10 text-left transition">
-                            <p class="font-display text-xs font-extrabold text-white">О!Деньги QR</p>
-                            <p class="text-[10px] text-slate-400">Моментальный QR</p>
-                        </button>
-                        <button type="button" onclick="selectPayment('Элсом QR')" data-pay="Элсом QR" class="pay-btn p-3 rounded-xl bg-abyss border border-white/10 text-left transition">
-                            <p class="font-display text-xs font-extrabold text-white">Элсом QR</p>
-                            <p class="text-[10px] text-slate-400">Сканирование QR</p>
-                        </button>
-                        <button type="button" onclick="selectPayment('CryptoBot')" data-pay="CryptoBot" class="pay-btn p-3 rounded-xl bg-abyss border border-white/10 text-left transition">
-                            <p class="font-display text-xs font-extrabold text-white">CryptoBot</p>
-                            <p class="text-[10px] text-slate-400">USDT / TON</p>
-                        </button>
-                    </div>
-                </div>
-
                 <div class="bg-abyss/95 rounded-2xl p-3.5 border border-sky-300/25 space-y-3">
                     <div class="flex items-center gap-3.5">
-                        <div class="w-24 h-24 shrink-0 rounded-2xl bg-white p-2 shadow-inner border border-sky-200 flex items-center justify-center relative">
-                            <svg id="qr-matrix-svg" viewBox="0 0 24 24" class="w-full h-full"></svg>
-                            <span class="w-5 h-5 rounded-md bg-abyss text-iceBlue font-display text-[8px] font-black flex items-center justify-center absolute shadow">K</span>
+                        <div class="w-24 h-24 shrink-0 rounded-2xl bg-white p-2 shadow-inner border border-sky-200 flex items-center justify-center relative overflow-hidden">
+                            <img src="5237787333183087967.jpg" alt="О!Деньги QR" class="w-full h-full object-contain">
                         </div>
 
                         <div class="min-w-0 flex-1 space-y-1.5">
                             <div class="flex items-center justify-between gap-1">
-                                <span id="qr-method-label" class="text-[10px] font-display font-bold uppercase px-2 py-0.5 rounded bg-sky-400/20 text-iceBlue">MBank QR</span>
+                                <span class="text-[10px] font-display font-bold uppercase px-2 py-0.5 rounded bg-pink-500/20 text-pink-300 border border-pink-400/30">О!Деньги QR</span>
                                 <span class="text-[10px] text-emerald-400 font-semibold">Активен</span>
                             </div>
                             <p class="text-[11px] text-slate-400 leading-snug">
-                                Отсканируйте QR или скопируйте реквизиты и укажите точную сумму:
+                                Отсканируйте QR или переведите на номер:
                             </p>
                             <div class="flex items-center justify-between gap-2 bg-card/90 border border-white/10 rounded-xl px-2.5 py-1.5">
-                                <span id="qr-requisite-value" class="text-[11px] font-mono text-white truncate">+996 555 808 900</span>
+                                <span id="qr-requisite-value" class="text-[11px] font-mono text-white truncate">+996 551 271 209</span>
                                 <button type="button" onclick="copyPaymentRequisite()" class="shrink-0 text-[10px] font-bold text-neonCyan hover:text-white inline-flex items-center gap-1 transition">
                                     <i data-lucide="copy" class="w-3 h-3"></i>
                                     <span id="copy-req-label">Копия</span>
@@ -532,8 +509,8 @@
                             </div>
                         </div>
                         <div class="text-right">
-                            <p class="text-[11px] text-slate-400">Эквивалент</p>
-                            <p id="modal-price-ton" class="text-xs font-bold text-iceBlue">≈ 1.90 TON</p>
+                            <p class="text-[11px] text-slate-400">Способ</p>
+                            <p class="text-xs font-bold text-pink-400">О!Деньги (QR / Номер)</p>
                         </div>
                     </div>
                 </div>
@@ -560,7 +537,7 @@
                         Заявка сформирована
                     </span>
                     <h3 class="font-display text-base font-black text-white pt-1">Отправляем в бот</h3>
-                    <p id="success-subtitle" class="text-xs text-slate-300">Получатель: @username · MBank QR</p>
+                    <p id="success-subtitle" class="text-xs text-slate-300">Получатель: @username · О!Деньги</p>
                 </div>
 
                 <div class="receipt-reveal text-left bg-abyss/95 rounded-2xl p-3.5 border border-emerald-400/25 space-y-2 text-xs">
@@ -630,7 +607,6 @@
         const BOT_USERNAME = (urlParams.get('bot') || '').replace(/^@/, '');
         const SUPPORT_LINK = BOT_USERNAME ? `https://t.me/${BOT_USERNAME}` : '';
 
-        // Конфиг промокодов: ZIMAKRAK даёт 20% от 1000 сом и выше
         const PROMO_CODES = {
             'ZIMAKRAK': { discountPercent: 20, minKgs: 1000, label: 'Зимняя скидка -20%' }
         };
@@ -649,7 +625,7 @@
                 author: '@beka_kg',
                 badge: '500 Stars',
                 rating: 5,
-                text: 'Оплатил через MBank QR, скинул чек в бот — звёзды пришли меньше чем за 3 минуты.'
+                text: 'Оплатил через О!Деньги по QR, скинул чек в бот — звёзды пришли меньше чем за 3 минуты.'
             },
             {
                 author: '@aigerim_b',
@@ -870,19 +846,18 @@
 
         const STARS_RATE_CENTS = 185;
         const starsPrice = (n) => Math.ceil((n * STARS_RATE_CENTS) / 100);
-        const TON_RATE_KGS = 478;
 
         const catalogItems = [
-            { id: 'stars_100', category: 'stars', imagePath: 'images/stars_100.png', badge: 'Stars · Хит', title: '100 Telegram Stars', subtitle: 'Мгновенное пополнение', priceKgs: 185, priceTon: '0.39 TON', accent: 'from-sky-400/20 to-amber-500/10 border-sky-300/35', iconSvg: `<svg class="w-14 h-14" viewBox="0 0 64 64" fill="none"><path d="M32 6L39.8 21.8L57.2 24.3L44.6 36.6L47.6 54L32 45.8L16.4 54L19.4 36.6L6.8 24.3L24.2 21.8L32 6Z" fill="#FACC15" stroke="#FFFFFF" stroke-width="1.8"/></svg>` },
-            { id: 'stars_500', category: 'stars', imagePath: 'images/stars_500.png', badge: 'Stars · Выгодно', title: '500 Telegram Stars', subtitle: 'Для подарков и ботов', priceKgs: 910, priceTon: '1.90 TON', accent: 'from-sky-400/25 to-yellow-500/10 border-sky-300/40', iconSvg: `<svg class="w-14 h-14" viewBox="0 0 64 64" fill="none"><path d="M32 6L39.8 21.8L57.2 24.3L44.6 36.6L47.6 54L32 45.8L16.4 54L19.4 36.6L6.8 24.3L24.2 21.8L32 6Z" fill="#FDE047" stroke="#FFFFFF" stroke-width="2"/></svg>` },
-            { id: 'stars_1000', category: 'stars', imagePath: 'images/stars_1000.png', badge: 'Stars · Pro', title: '1 000 Telegram Stars', subtitle: 'Бонус +2% к скорости', priceKgs: 1790, priceTon: '3.75 TON', accent: 'from-cyan-400/25 to-amber-500/15 border-sky-300/40', iconSvg: `<svg class="w-14 h-14" viewBox="0 0 64 64" fill="none"><path d="M32 4L40.5 21L59 23.7L45.5 36.8L48.7 55.3L32 46.5L15.3 55.3L18.5 36.8L5 23.7L23.5 21L32 4Z" fill="#F59E0B" stroke="#E0F2FE" stroke-width="2"/></svg>` },
-            { id: 'stars_2500', category: 'stars', imagePath: 'images/stars_2500.png', badge: 'Stars · VIP', title: '2 500 Telegram Stars', subtitle: 'Максимальный пакет', priceKgs: 4400, priceTon: '9.20 TON', accent: 'from-sky-300/30 to-purple-500/15 border-iceBlue/50', iconSvg: `<svg class="w-14 h-14" viewBox="0 0 64 64" fill="none"><path d="M32 4L40.5 21L59 23.7L45.5 36.8L48.7 55.3L32 46.5L15.3 55.3L18.5 36.8L5 23.7L23.5 21L32 4Z" fill="#38BDF8" stroke="#FFFFFF" stroke-width="2.2"/></svg>` },
-            { id: 'prem_3m', category: 'premium', imagePath: 'images/prem_3m.png', badge: 'Premium · 3 мес.', title: 'Telegram Premium 3 мес.', subtitle: 'Подарком по @username', priceKgs: 1150, priceTon: '2.40 TON', accent: 'from-indigo-500/25 to-sky-400/15 border-sky-300/40', iconSvg: `<svg class="w-14 h-14" viewBox="0 0 64 64" fill="none"><polygon points="32,6 56,24 46,56 18,56 8,24" fill="#8B5CF6" stroke="#E0F2FE" stroke-width="2"/></svg>` },
-            { id: 'prem_6m', category: 'premium', imagePath: 'images/prem_6m.png', badge: 'Premium · 6 мес.', title: 'Telegram Premium 6 мес.', subtitle: 'Зимняя скидка 15%', priceKgs: 1650, priceTon: '3.45 TON', accent: 'from-fuchsia-500/25 to-sky-500/15 border-sky-300/40', iconSvg: `<svg class="w-14 h-14" viewBox="0 0 64 64" fill="none"><polygon points="32,6 56,24 46,56 18,56 8,24" fill="#D946EF" stroke="#FFFFFF" stroke-width="2"/></svg>` },
-            { id: 'prem_12m', category: 'premium', imagePath: 'images/prem_12m.png', badge: 'Premium · 1 год', title: 'Telegram Premium 12 мес.', subtitle: 'Лучшая цена в КР', priceKgs: 2890, priceTon: '6.05 TON', accent: 'from-sky-400/30 to-purple-600/20 border-iceBlue/50', iconSvg: `<svg class="w-14 h-14" viewBox="0 0 64 64" fill="none"><polygon points="32,4 58,24 48,58 16,58 6,24" fill="#A5F3FC" stroke="#FFFFFF" stroke-width="2"/></svg>` },
-            { id: 'nft_pepe', category: 'nft', imagePath: 'images/nft_pepe.png', badge: 'NFT · Legendary', title: 'Plush Pepe (NFT)', subtitle: 'Улучшенный подарок TON', priceKgs: 14500, priceTon: '30.2 TON', accent: 'from-emerald-500/25 to-sky-400/15 border-sky-300/40', iconSvg: `<svg class="w-14 h-14" viewBox="0 0 64 64" fill="none"><rect x="10" y="14" width="44" height="38" rx="14" fill="#10B981" stroke="#E0F2FE" stroke-width="2"/></svg>` },
-            { id: 'nft_cap', category: 'nft', imagePath: 'images/nft_cap.png', badge: 'NFT · Mythic', title: "Durov's Cap (NFT)", subtitle: 'Редкий коллекционный скин', priceKgs: 9800, priceTon: '20.4 TON', accent: 'from-sky-400/30 to-indigo-500/15 border-iceBlue/45', iconSvg: `<svg class="w-14 h-14" viewBox="0 0 64 64" fill="none"><path d="M14 36C14 23 22 16 32 16C42 16 50 23 50 36H14Z" fill="#0EA5E9" stroke="#FFFFFF" stroke-width="2"/></svg>` },
-            { id: 'nft_shard', category: 'nft', imagePath: 'images/nft_shard.png', badge: 'NFT · Epic', title: 'Astral Shard (NFT)', subtitle: 'Передача на кошелёк / TG', priceKgs: 4200, priceTon: '8.75 TON', accent: 'from-violet-500/25 to-sky-400/15 border-sky-300/40', iconSvg: `<svg class="w-14 h-14" viewBox="0 0 64 64" fill="none"><polygon points="32,6 48,30 32,58 16,30" fill="#A855F7" stroke="#FFFFFF" stroke-width="2"/></svg>` }
+            { id: 'stars_100', category: 'stars', imagePath: 'images/stars_100.png', badge: 'Stars · Хит', title: '100 Telegram Stars', subtitle: 'Мгновенное пополнение', priceKgs: 185, accent: 'from-sky-400/20 to-amber-500/10 border-sky-300/35', iconSvg: `<svg class="w-14 h-14" viewBox="0 0 64 64" fill="none"><path d="M32 6L39.8 21.8L57.2 24.3L44.6 36.6L47.6 54L32 45.8L16.4 54L19.4 36.6L6.8 24.3L24.2 21.8L32 6Z" fill="#FACC15" stroke="#FFFFFF" stroke-width="1.8"/></svg>` },
+            { id: 'stars_500', category: 'stars', imagePath: 'images/stars_500.png', badge: 'Stars · Выгодно', title: '500 Telegram Stars', subtitle: 'Для подарков и ботов', priceKgs: 910, accent: 'from-sky-400/25 to-yellow-500/10 border-sky-300/40', iconSvg: `<svg class="w-14 h-14" viewBox="0 0 64 64" fill="none"><path d="M32 6L39.8 21.8L57.2 24.3L44.6 36.6L47.6 54L32 45.8L16.4 54L19.4 36.6L6.8 24.3L24.2 21.8L32 6Z" fill="#FDE047" stroke="#FFFFFF" stroke-width="2"/></svg>` },
+            { id: 'stars_1000', category: 'stars', imagePath: 'images/stars_1000.png', badge: 'Stars · Pro', title: '1 000 Telegram Stars', subtitle: 'Бонус +2% к скорости', priceKgs: 1790, accent: 'from-cyan-400/25 to-amber-500/15 border-sky-300/40', iconSvg: `<svg class="w-14 h-14" viewBox="0 0 64 64" fill="none"><path d="M32 4L40.5 21L59 23.7L45.5 36.8L48.7 55.3L32 46.5L15.3 55.3L18.5 36.8L5 23.7L23.5 21L32 4Z" fill="#F59E0B" stroke="#E0F2FE" stroke-width="2"/></svg>` },
+            { id: 'stars_2500', category: 'stars', imagePath: 'images/stars_2500.png', badge: 'Stars · VIP', title: '2 500 Telegram Stars', subtitle: 'Максимальный пакет', priceKgs: 4400, accent: 'from-sky-300/30 to-purple-500/15 border-iceBlue/50', iconSvg: `<svg class="w-14 h-14" viewBox="0 0 64 64" fill="none"><path d="M32 4L40.5 21L59 23.7L45.5 36.8L48.7 55.3L32 46.5L15.3 55.3L18.5 36.8L5 23.7L23.5 21L32 4Z" fill="#38BDF8" stroke="#FFFFFF" stroke-width="2.2"/></svg>` },
+            { id: 'prem_3m', category: 'premium', imagePath: 'images/prem_3m.png', badge: 'Premium · 3 мес.', title: 'Telegram Premium 3 мес.', subtitle: 'Подарком по @username', priceKgs: 1150, accent: 'from-indigo-500/25 to-sky-400/15 border-sky-300/40', iconSvg: `<svg class="w-14 h-14" viewBox="0 0 64 64" fill="none"><polygon points="32,6 56,24 46,56 18,56 8,24" fill="#8B5CF6" stroke="#E0F2FE" stroke-width="2"/></svg>` },
+            { id: 'prem_6m', category: 'premium', imagePath: 'images/prem_6m.png', badge: 'Premium · 6 мес.', title: 'Telegram Premium 6 мес.', subtitle: 'Зимняя скидка 15%', priceKgs: 1650, accent: 'from-fuchsia-500/25 to-sky-500/15 border-sky-300/40', iconSvg: `<svg class="w-14 h-14" viewBox="0 0 64 64" fill="none"><polygon points="32,6 56,24 46,56 18,56 8,24" fill="#D946EF" stroke="#FFFFFF" stroke-width="2"/></svg>` },
+            { id: 'prem_12m', category: 'premium', imagePath: 'images/prem_12m.png', badge: 'Premium · 1 год', title: 'Telegram Premium 12 мес.', subtitle: 'Лучшая цена в КР', priceKgs: 2890, accent: 'from-sky-400/30 to-purple-600/20 border-iceBlue/50', iconSvg: `<svg class="w-14 h-14" viewBox="0 0 64 64" fill="none"><polygon points="32,4 58,24 48,58 16,58 6,24" fill="#A5F3FC" stroke="#FFFFFF" stroke-width="2"/></svg>` },
+            { id: 'nft_pepe', category: 'nft', imagePath: 'images/nft_pepe.png', badge: 'NFT · Legendary', title: 'Plush Pepe (NFT)', subtitle: 'Улучшенный подарок TON', priceKgs: 14500, accent: 'from-emerald-500/25 to-sky-400/15 border-sky-300/40', iconSvg: `<svg class="w-14 h-14" viewBox="0 0 64 64" fill="none"><rect x="10" y="14" width="44" height="38" rx="14" fill="#10B981" stroke="#E0F2FE" stroke-width="2"/></svg>` },
+            { id: 'nft_cap', category: 'nft', imagePath: 'images/nft_cap.png', badge: 'NFT · Mythic', title: "Durov's Cap (NFT)", subtitle: 'Редкий коллекционный скин', priceKgs: 9800, accent: 'from-sky-400/30 to-indigo-500/15 border-iceBlue/45', iconSvg: `<svg class="w-14 h-14" viewBox="0 0 64 64" fill="none"><path d="M14 36C14 23 22 16 32 16C42 16 50 23 50 36H14Z" fill="#0EA5E9" stroke="#FFFFFF" stroke-width="2"/></svg>` },
+            { id: 'nft_shard', category: 'nft', imagePath: 'images/nft_shard.png', badge: 'NFT · Epic', title: 'Astral Shard (NFT)', subtitle: 'Передача на кошелёк / TG', priceKgs: 4200, accent: 'from-violet-500/25 to-sky-400/15 border-sky-300/40', iconSvg: `<svg class="w-14 h-14" viewBox="0 0 64 64" fill="none"><polygon points="32,6 48,30 32,58 16,30" fill="#A855F7" stroke="#FFFFFF" stroke-width="2"/></svg>` }
         ];
 
         const customUploadedImages = {};
@@ -901,7 +876,7 @@
 
             const steps = [
                 { p: 35, text: 'Замораживаем лучшие цены KG...' },
-                { p: 75, text: 'Загрузка витрины Stars и NFT...' },
+                { p: 75, text: 'Загрузка витрины О!Деньги...' },
                 { p: 100, text: 'Добро пожаловать в Kraken Shop KG!' }
             ];
 
@@ -1032,7 +1007,7 @@
                     <div class="pt-3 mt-3 border-t border-white/10 flex items-center justify-between relative z-10">
                         <div>
                             <p class="font-display text-sm font-black text-white">${item.priceKgs.toLocaleString('ru-RU')} сом</p>
-                            <p class="text-[10px] font-semibold text-iceBlue">${esc(item.priceTon)}</p>
+                            <p class="text-[10px] font-semibold text-iceBlue">О!Деньги</p>
                         </div>
                         <span class="card-cta-plus w-8 h-8 rounded-xl bg-sky-400/20 border border-sky-300/35 text-neonCyan flex items-center justify-center">
                             <i data-lucide="plus" class="w-4 h-4"></i>
@@ -1065,7 +1040,6 @@
                 title: `${count.toLocaleString('ru-RU')} Telegram Stars`,
                 subtitle: 'Индивидуальное пополнение',
                 priceKgs: kgs,
-                priceTon: (kgs / TON_RATE_KGS).toFixed(2) + ' TON',
                 iconSvg: catalogItems[1].iconSvg
             });
         }
@@ -1126,18 +1100,9 @@
             showToast('Сброшено');
         }
 
-        const PAYMENT_ORDER = ['MBank QR', 'О!Деньги QR', 'Элсом QR', 'CryptoBot'];
-        const PAYMENT_DETAILS_CONFIG = {
-            'MBank QR': { badge: 'MBank QR', requisite: '+996 555 808 900', qrImage: 'qr/mbank.png' },
-            'О!Деньги QR': { badge: 'О!Деньги QR', requisite: '+996 705 808 901', qrImage: 'qr/odengi.png' },
-            'Элсом QR': { badge: 'Элсом QR', requisite: '+996 999 808 902', qrImage: 'qr/elsom.png' },
-            'CryptoBot': { badge: 'CryptoBot · TON/USDT', requisite: '@KrakenShopKG_PayBot', qrImage: 'qr/cryptobot.png' }
-        };
-
         const ORDERS_STORAGE_KEY = `kraken_shop_kg_orders_${currentUser.id || 'guest'}`;
         let selectedItem = null;
-        let selectedPayment = 'MBank QR';
-        let activePromo = null; // { code, discountPercent, discountKgs, finalKgs }
+        let activePromo = null;
         let ordersHistory = loadSavedOrders();
         let isSubmitting = false;
         let pendingOrder = null;
@@ -1163,7 +1128,6 @@
             const baseKgs = Number(selectedItem.priceKgs);
             const priceEl = document.getElementById('modal-price-kgs');
             const oldPriceEl = document.getElementById('modal-old-price-kgs');
-            const tonEl = document.getElementById('modal-price-ton');
 
             if (activePromo && baseKgs >= activePromo.minKgs) {
                 const finalKgs = Math.floor(baseKgs * (100 - activePromo.discountPercent) / 100);
@@ -1172,11 +1136,9 @@
                 priceEl.textContent = `${finalKgs.toLocaleString('ru-RU')} сом`;
                 oldPriceEl.textContent = `${baseKgs.toLocaleString('ru-RU')} сом`;
                 oldPriceEl.classList.remove('hidden');
-                tonEl.textContent = `≈ ${(finalKgs / TON_RATE_KGS).toFixed(2)} TON`;
             } else {
                 priceEl.textContent = `${baseKgs.toLocaleString('ru-RU')} сом`;
                 oldPriceEl.classList.add('hidden');
-                tonEl.textContent = `≈ ${selectedItem.priceTon}`;
             }
         }
 
@@ -1225,31 +1187,6 @@
             msgEl.textContent = `Применён ${code}: скидка ${promoCfg.discountPercent}% (-${activePromo.discountKgs.toLocaleString('ru-RU')} сом)`;
             msgEl.className = 'text-[11px] font-semibold text-emerald-400';
             showToast(`Промокод ${code} активирован!`);
-        }
-
-        function renderQrMatrix(method) {
-            const box = document.getElementById('qr-matrix-svg');
-            if (!box) return;
-            const cfg = PAYMENT_DETAILS_CONFIG[method] || PAYMENT_DETAILS_CONFIG['MBank QR'];
-            const holder = box.parentElement;
-            let img = holder.querySelector('img.real-qr');
-            if (!img) {
-                img = document.createElement('img');
-                img.className = 'real-qr w-full h-full object-contain';
-                holder.insertBefore(img, box);
-            }
-            box.style.display = 'block';
-            img.style.display = 'none';
-            box.innerHTML = '<rect x="3" y="2" width="18" height="20" rx="3" fill="none" stroke="#060b19" stroke-width="1.6"/><circle cx="12" cy="18" r="1.2" fill="#060b19"/><text x="12" y="12" text-anchor="middle" font-size="4" font-weight="700" fill="#060b19">QR</text>';
-            img.onload = () => { img.style.display = 'block'; box.style.display = 'none'; };
-            img.onerror = () => { img.style.display = 'none'; box.style.display = 'block'; };
-            img.src = cfg.qrImage;
-            const centerBadge = holder.querySelector('span');
-            if (centerBadge) centerBadge.style.display = 'none';
-
-            document.getElementById('qr-method-label').textContent = cfg.badge;
-            document.getElementById('qr-requisite-value').textContent = cfg.requisite;
-            document.getElementById('copy-req-label').textContent = 'Копия';
         }
 
         function copyPaymentRequisite() {
@@ -1308,7 +1245,6 @@
             document.getElementById('modal-item-badge').textContent = item.badge;
             document.getElementById('modal-item-title').textContent = item.title;
             updateCheckoutPrices();
-            renderQrMatrix(selectedPayment);
 
             const modal = document.getElementById('checkout-modal');
             const backdrop = document.getElementById('checkout-backdrop');
@@ -1359,24 +1295,11 @@
             document.getElementById('recipient-input').value = currentUser.username;
         }
 
-        function selectPayment(method) {
-            triggerHaptic('light');
-            selectedPayment = method;
-            document.querySelectorAll('.pay-btn').forEach(btn => {
-                btn.className = btn.dataset.pay === method
-                    ? 'pay-btn active p-3 rounded-xl bg-sky-400/20 border border-neonCyan text-left transition'
-                    : 'pay-btn p-3 rounded-xl bg-abyss border border-white/10 text-left transition';
-            });
-            renderQrMatrix(method);
-            refreshIcons();
-        }
-
         function buildDeepLink(orderPayload, cleanUsername) {
             if (!BOT_USERNAME) return null;
             const num = String(orderPayload.order_id || '').replace(/^KRK-/, '');
-            const payIdx = Math.max(0, PAYMENT_ORDER.indexOf(orderPayload.payment_method));
             const promoPart = orderPayload.promo_code ? `-${orderPayload.promo_code}` : '';
-            const startParam = `o-${num}-${orderPayload.item_id}-${cleanUsername}-${payIdx}${promoPart}`;
+            const startParam = `o-${num}-${orderPayload.item_id}-${cleanUsername}-0${promoPart}`;
             if (startParam.length > 64) return null;
             return `https://t.me/${BOT_USERNAME}?start=${encodeURIComponent(startParam)}`;
         }
@@ -1431,7 +1354,6 @@
             triggerHaptic('success');
 
             const finalKgs = activePromo ? activePromo.finalKgs : selectedItem.priceKgs;
-            const finalTon = activePromo ? ((finalKgs / TON_RATE_KGS).toFixed(2) + ' TON') : selectedItem.priceTon;
             const timestamp = new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
 
             const orderPayload = {
@@ -1440,10 +1362,9 @@
                 item_id: selectedItem.id,
                 title: selectedItem.title,
                 recipient: '@' + rawUser,
-                payment_method: selectedPayment,
+                payment_method: 'О!Деньги (+996551271209)',
                 status: 'Ожидает проверки',
                 amount_kgs: finalKgs,
-                price_ton: finalTon,
                 promo_code: activePromo ? activePromo.code : '',
                 timestamp: timestamp
             };
@@ -1458,7 +1379,7 @@
             successView.classList.remove('hidden');
             successView.classList.add('apple-pay-confirmed');
 
-            document.getElementById('success-subtitle').textContent = `Получатель: @${rawUser} · ${selectedPayment}`;
+            document.getElementById('success-subtitle').textContent = `Получатель: @${rawUser} · О!Деньги`;
             document.getElementById('receipt-order-id').textContent = orderPayload.order_id;
             document.getElementById('receipt-item-title').textContent = orderPayload.title;
             document.getElementById('receipt-amount-kgs').textContent = `${orderPayload.amount_kgs.toLocaleString('ru-RU')} сом`;
@@ -1497,7 +1418,6 @@
                     title: found.title,
                     subtitle: 'Повторное оформление',
                     priceKgs: found.amount_kgs,
-                    priceTon: found.price_ton || ((found.amount_kgs / TON_RATE_KGS).toFixed(2) + ' TON'),
                     iconSvg: catalogItems[1].iconSvg
                 }, found.recipient);
             }
@@ -1548,6 +1468,7 @@
         function showToast(msg) {
             const box = document.getElementById('toast-box');
             document.getElementById('toast-text').textContent = msg;
+            box.classList.0 && box.classList.remove('opacity-0');
             box.classList.remove('opacity-0');
             clearTimeout(toastTimeout);
             toastTimeout = setTimeout(() => box.classList.add('opacity-0'), 2800);
